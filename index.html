@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SE203 - البوابة التعليمية الشاملة لمحاضرات قواعد بيانات MongoDB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #eef2f6;
+      --bg-container: #ffffff;
+      --bg-card: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-header: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      --bg-nav: #0f172a;
+      --bg-toolbar: #e2e8f0;
+      --text-main: #090d16;
+      --text-muted: #334155;
+      --border-strong: #0f172a;
+      --border-subtle: #cbd5e1;
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+      --accent-emerald: #047857;
+      --accent-emerald-soft: #ecfdf5;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fffbeb;
+      --accent-purple: #6d28d9;
+      --accent-purple-soft: #f5f3ff;
+      --accent-rose: #be123c;
+      --accent-rose-soft: #fff1f2;
+      --code-bg: #f8fafc;
+      --code-text: #090d16;
+      --out-bg: #ecfdf5;
+      --out-text: #022c22;
+      --err-bg: #fef2f2;
+      --err-text: #450a0a;
+      --inline-bg: #e2e8f0;
+      --inline-text: #090d16;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark-mode {
+      --bg-page: #060913;
+      --bg-container: #0f172a;
+      --bg-card: #1e293b;
+      --bg-sub: #0f172a;
+      --bg-header: linear-gradient(135deg, #020617 0%, #172554 100%);
+      --bg-nav: #020617;
+      --bg-toolbar: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #e2e8f0;
+      --border-strong: #64748b;
+      --border-subtle: #475569;
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: #172554;
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: #064e3b;
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: #451a03;
+      --accent-purple: #c084fc;
+      --accent-purple-soft: #2e1065;
+      --accent-rose: #fb7185;
+      --accent-rose-soft: #4c0519;
+      --code-bg: #020617;
+      --code-text: #f8fafc;
+      --out-bg: #052e16;
+      --out-text: #ecfdf5;
+      --err-bg: #450a0a;
+      --err-text: #fef2f2;
+      --inline-bg: #334155;
+      --inline-text: #f8fafc;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.75;
+      padding: 18px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .portal-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--bg-container);
+      border: 3px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px 34px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Top Control Toolbar */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-toolbar);
+      border: 2.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-theme {
+      background: #0f172a;
+      color: #fbbf24;
+    }
+
+    body.dark-mode .btn-theme {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .btn-answers {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .btn-print {
+      background: #059669;
+      color: #ffffff;
+      border-color: #064e3b;
+    }
+
+    .btn-print:hover {
+      background: #047857;
+    }
+
+    /* Lecture Navigation Tabs */
+    .lecture-nav {
+      background: var(--bg-nav);
+      padding: 14px;
+      border-radius: 14px;
+      border: 2.5px solid var(--border-strong);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .nav-tab {
+      font-family: 'Cairo', sans-serif;
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 2px solid #475569;
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .nav-tab:hover {
+      background: #334155;
+      border-color: #93c5fd;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: #fbbf24;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+    }
+
+    .nav-tab.all-tab.active {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border-color: #fde047;
+    }
+
+    .tab-num {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .tab-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    /* Dynamic Academic Header */
+    .academic-header {
+      background: var(--bg-header);
+      color: #ffffff;
+      padding: 26px 30px;
+      border-radius: 14px;
+      border: 3px solid var(--border-strong);
+      margin-bottom: 28px;
+    }
+
+    .header-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .course-badge {
+      background: #fbbf24;
+      color: #090d16;
+      padding: 5px 16px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .program-badge {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .main-lecture-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .meta-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .meta-box {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .meta-box span {
+      color: #93c5fd;
+    }
+
+    /* Lecture Sections */
+    .lecture-section {
+      display: none;
+    }
+
+    .lecture-section.active-lecture {
+      display: block;
+    }
+
+    .portal-wrapper.show-all-mode .lecture-section {
+      display: block;
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 4px dashed var(--border-strong);
+    }
+
+    .portal-wrapper.show-all-mode .lecture-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .lecture-divider-banner {
+      display: none;
+      background: #0f172a;
+      color: #fbbf24;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 22px;
+      border: 2.5px solid #fbbf24;
+    }
+
+    .portal-wrapper.show-all-mode .lecture-divider-banner {
+      display: block;
+    }
+
+    /* Section Headings */
+    .sec-heading {
+      background: var(--accent-blue-soft);
+      color: var(--text-main);
+      border: 2px solid var(--accent-blue);
+      border-right: 8px solid var(--accent-blue);
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 20.5px;
+      font-weight: 900;
+      margin: 28px 0 18px 0;
+    }
+
+    /* Strict LTR & ZERO Horizontal Scrollbar Wrapping */
+    .ltr-tok, code {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate !important;
+      display: inline-block;
+      font-family: 'Fira Code', monospace !important;
+      font-weight: 700;
+      background: var(--inline-bg);
+      color: var(--inline-text);
+      border: 1.5px solid var(--border-subtle);
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 14.5px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    pre.code-box, pre.out-box, pre.err-box {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate !important;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      padding: 13px 16px;
+      border-radius: 8px;
+      margin: 8px 0;
+      /* Root-cause fix for horizontal scrollbars & print clipping */
+      white-space: pre-wrap !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      overflow-x: visible !important;
+      max-width: 100% !important;
+    }
+
+    pre.code-box {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 2px solid var(--border-strong);
+      border-left: 6px solid #2563eb;
+    }
+
+    pre.out-box {
+      background: var(--out-bg);
+      color: var(--out-text);
+      border: 2px solid #047857;
+      border-left: 6px solid #059669;
+    }
+
+    pre.err-box {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 2px solid #991b1b;
+      border-left: 6px solid #dc2626;
+    }
+
+    /* Anatomy Visual Strip */
+    .anatomy-strip {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate !important;
+      background: #090d16;
+      color: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-family: 'Fira Code', monospace !important;
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      border: 2.5px solid var(--border-strong);
+      white-space: pre-wrap !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px 0;
+      font-size: 15.5px;
+    }
+
+    table.data-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 900;
+      padding: 12px 14px;
+      border: 2px solid var(--border-strong);
+      text-align: right;
+    }
+
+    table.data-table td {
+      padding: 11px 14px;
+      border: 2px solid var(--border-strong);
+      vertical-align: top;
+      font-weight: 700;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: var(--bg-sub);
+    }
+
+    .td-ltr {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate !important;
+      font-family: 'Fira Code', monospace !important;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Cards & Grids */
+    .topic-card {
+      background: var(--bg-card);
+      border: 2.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .topic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .topic-title {
+      font-size: 19.5px;
+      font-weight: 900;
+      color: var(--accent-blue);
+    }
+
+    .topic-tag {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .desc-box {
+      background: var(--bg-sub);
+      border-right: 5px solid var(--accent-blue);
+      padding: 11px 15px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .rule-callout {
+      background: var(--accent-purple-soft);
+      border: 2px solid var(--accent-purple);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .ex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 16px;
+    }
+
+    .ex-panel {
+      background: var(--bg-sub);
+      border: 2px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ex-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .out-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--accent-emerald);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    /* Expert Tips Box */
+    .expert-panel {
+      background: var(--accent-amber-soft);
+      border: 2.5px solid var(--accent-amber);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 26px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .expert-head {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent-amber);
+      margin-bottom: 12px;
+    }
+
+    .expert-items {
+      padding-right: 22px;
+    }
+
+    .expert-items li {
+      margin-bottom: 9px;
+      font-weight: 700;
+    }
+
+    /* Questions & Answers */
+    .qa-card {
+      background: var(--bg-card);
+      border: 2.5px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .q-head {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .a-panel {
+      background: var(--accent-emerald-soft);
+      border: 2px solid var(--accent-emerald);
+      border-right: 6px solid var(--accent-emerald);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-weight: 700;
+    }
+
+    .portal-wrapper.hide-answers .a-panel {
+      display: none;
+    }
+
+    /* Footer */
+    .portal-footer {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 3px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .ex-grid {
+        grid-template-columns: 1fr;
+      }
+      .portal-wrapper {
+        padding: 16px;
+      }
+    }
+
+    /* Tabloid Print Optimization (11in x 17in) */
+    @page {
+      size: tabloid portrait;
+      margin: 11mm;
+    }
+
+    @media print {
+      body, body.dark-mode {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 13.5pt !important;
+        line-height: 1.55 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .portal-wrapper {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .control-bar, .lecture-nav {
+        display: none !important;
+      }
+
+      .portal-wrapper.hide-answers .a-panel {
+        display: block !important;
+      }
+
+      .portal-wrapper.show-all-mode .lecture-section {
+        page-break-after: always;
+        break-after: page;
+        border-bottom: none !important;
+      }
+
+      .portal-wrapper.show-all-mode .lecture-section:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .topic-card, .qa-card, .ex-panel, .expert-panel, table.data-table td {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #0f172a !important;
+      }
+
+      .desc-box {
+        background: #f8fafc !important;
+        color: #000000 !important;
+      }
+
+      pre.code-box {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 2px solid #0f172a !important;
+        border-left: 6px solid #1d4ed8 !important;
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+
+      pre.out-box, .a-panel {
+        background: #ecfdf5 !important;
+        color: #000000 !important;
+        border: 2px solid #047857 !important;
+        border-left: 6px solid #047857 !important;
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+
+      pre.err-box {
+        background: #fef2f2 !important;
+        color: #000000 !important;
+        border: 2px solid #991b1b !important;
+        border-left: 6px solid #dc2626 !important;
+      }
+
+      .ex-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="portal-wrapper" id="portalRoot">
+
+  <!-- Control Toolbar -->
+  <div class="control-bar">
+    <div class="search-box">
+      <input type="text" id="quickSearch" class="search-input" placeholder="🔍 ابحث عن أمر أو مصطلح (مثل: aggregate, $set, createIndex, Sharding)..." onkeyup="filterContent()" />
+    </div>
+    <div class="action-btns">
+      <button class="btn btn-theme" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">الوضع الليلي</span>
+      </button>
+      <button class="btn btn-answers" onclick="toggleAnswers()">
+        <span>👁️</span>
+        <span id="ansLabel">إخفاء الإجابات للمراجعة</span>
+      </button>
+      <button class="btn btn-print" onclick="window.print()">
+        <span>🖨️</span>
+        <span>طباعة / حفظ PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 5-Lecture Navigation Bar + Print All -->
+  <nav class="lecture-nav" aria-label="التنقل بين المحاضرات">
+    <button class="nav-tab active" data-lec="1" onclick="selectLecture(1)">
+      <span class="tab-num">المحاضرة الأولى (L1)</span>
+      <span class="tab-sub">مقدمة NoSQL وإعداد البيئة</span>
+    </button>
+    <button class="nav-tab" data-lec="2" onclick="selectLecture(2)">
+      <span class="tab-num">المحاضرة الثانية (L2)</span>
+      <span class="tab-sub">بنية JSON وفلاتر الاستعلام</span>
+    </button>
+    <button class="nav-tab" data-lec="3" onclick="selectLecture(3)">
+      <span class="tab-num">المحاضرة الثالثة (L3)</span>
+      <span class="tab-sub">Compass و Playgrounds (الإضافة والتعديل)</span>
+    </button>
+    <button class="nav-tab" data-lec="4" onclick="selectLecture(4)">
+      <span class="tab-num">المحاضرة الرابعة (L4)</span>
+      <span class="tab-sub">أوامر CRUD والفهارس Indexes</span>
+    </button>
+    <button class="nav-tab" data-lec="5" onclick="selectLecture(5)">
+      <span class="tab-num">المحاضرة الخامسة (L5)</span>
+      <span class="tab-sub">الاستعلام والتجميع Aggregation</span>
+    </button>
+    <button class="nav-tab all-tab" data-lec="all" onclick="selectLecture('all')">
+      <span class="tab-num">📚 عرض جميع المحاضرات</span>
+      <span class="tab-sub">دمج الكل للطباعة الشاملة</span>
+    </button>
+  </nav>
+
+  <!-- Dynamic Academic Header -->
+  <header class="academic-header">
+    <div class="header-badges">
+      <span class="course-badge" id="hdrBadge">SE203 — Lecture 1</span>
+      <span class="program-badge">ماجستير هندسة البرمجيات — جامعة القاهرة</span>
+    </div>
+    <h1 class="main-lecture-title" id="hdrTitle">
+      المحاضرة الأولى: مقدمة في قواعد البيانات غير العلائقية (NoSQL) وإعداد بيئة العمل السحابية والمحلية (MongoDB)
+    </h1>
+    <div class="meta-cards">
+      <div class="meta-box"><span>أستاذ المقرر:</span> أ.د. أشرف شاهين</div>
+      <div class="meta-box"><span>كود المادة:</span> <span class="ltr-tok" style="background:#020617;color:#fbbf24;border-color:#475569;">SE203</span></div>
+      <div class="meta-box"><span>المحاضرة المعروضة:</span> <span id="hdrLecNum">المحاضرة الأولى (Lecture 1)</span></div>
+      <div class="meta-box"><span>المحاور الرئيسية:</span> <span id="hdrTopics" class="ltr-tok" style="background:#020617;color:#93c5fd;border-color:#475569;">NoSQL | Sharding | Atlas | Compass</span></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- LECTURE 1 CONTENT                                                     -->
+  <!-- ===================================================================== -->
+  <section class="lecture-section active-lecture" id="lecture-1">
+    <div class="lecture-divider-banner">📘 المحاضرة الأولى (Lecture 1): مقدمة في قواعد البيانات غير العلائقية (NoSQL) وإعداد بيئة العمل</div>
+
+    <h2 class="sec-heading">أولاً: تشريح صيغة الاتصال السحابي والمصطلحات المعمارية</h2>
+
+    <p style="margin-bottom: 12px;">
+      لفهم كيفية اتصال التطبيقات وبيئات التطوير (<span class="ltr-tok">VS Code</span> و <span class="ltr-tok">MongoDB Compass</span>) بخادم قاعدة البيانات السحابي (<span class="ltr-tok">MongoDB Atlas</span>)، نفكك مكونات نص الاتصال (<span class="ltr-tok">Connection String</span>) بالترتيب من اليسار إلى اليمين:
+    </p>
+
+    <div class="anatomy-strip"><span style="color:#38bdf8;">mongodb+srv://</span><span style="color:#fbbf24;">usr_courses:MySecretPass2026</span><span style="color:#34d399;">@cluster0.ab12c.mongodb.net/</span><span style="color:#f472b6;">company</span><span style="color:#cbd5e1;">?retryWrites=true&amp;w=majority</span></div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">المكون في السطر</th>
+          <th style="width: 22%;">المصطلح التقني</th>
+          <th>التعريف والدور الوظيفي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-ltr">mongodb+srv://</td>
+          <td>Protocol (بروتوكول الاتصال)</td>
+          <td>يحدد بروتوكول الاتصال القياسي الآمن بخوادم <span class="ltr-tok">MongoDB</span> الموزعة عبر الإنترنت (<span class="ltr-tok">DNS Seed List</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">usr_courses:MySecretPass2026</td>
+          <td>Credentials (بيانات الاعتماد)</td>
+          <td>اسم المستخدم (<span class="ltr-tok">Username</span>) متبوعاً بنقطتين ثم كلمة المرور (<span class="ltr-tok">Password</span>) التي أُنشئت في <span class="ltr-tok">Database Access</span> (مع حذف قوسي <span class="ltr-tok">&lt;password&gt;</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">@cluster0.ab12c.mongodb.net</td>
+          <td>Cluster Host (عنوان العنقود)</td>
+          <td>عنوان الخادم السحابي (<span class="ltr-tok">Cluster</span>) الذي يستضيف مجموعة قواعد البيانات الخاصة بك على السحابة.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">/company</td>
+          <td>Database (قاعدة البيانات)</td>
+          <td>اسم قاعدة البيانات الافتراضية المستهدفة داخل العنقود (<span class="ltr-tok">Cluster</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">?retryWrites=true&amp;w=majority</td>
+          <td>Connection Options (خيارات الاتصال)</td>
+          <td>إعدادات إضافية تضمن إعادة محاولة الكتابة تلقائياً وتأكيد حفظ البيانات في أغلب نسخ الخوادم الاحتياطية (<span class="ltr-tok">Replica Set</span>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size: 18.5px; font-weight: 900; margin: 18px 0 10px 0;">
+      مقارنة المصطلحات الأساسية بين قواعد البيانات العلائقية (<span class="ltr-tok">SQL</span>) وغير العلائقية (<span class="ltr-tok">MongoDB / NoSQL</span>):
+    </h3>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 24%;">المفهوم العام</th>
+          <th style="width: 24%;">في قواعد البيانات العلائقية (<span class="ltr-tok">SQL</span>)</th>
+          <th style="width: 24%;">في <span class="ltr-tok">MongoDB (NoSQL)</span></th>
+          <th>الشرح والتوضيح</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>تجمع قواعد البيانات</td>
+          <td class="td-ltr">Cluster / Server Instance</td>
+          <td class="td-ltr">Cluster</td>
+          <td>مجموعة من قواعد البيانات المستضافة على خادم واحد أو عدة خوادم موزعة.</td>
+        </tr>
+        <tr>
+          <td>قاعدة البيانات</td>
+          <td class="td-ltr">Database</td>
+          <td class="td-ltr">Database</td>
+          <td>الحاوية المنطقية الكبرى التي تضم الجداول أو المجموعات.</td>
+        </tr>
+        <tr>
+          <td>الجدول</td>
+          <td class="td-ltr">Table (Relation)</td>
+          <td class="td-ltr">Collection</td>
+          <td>مجموعة من المستندات المترابطة منطقياً بدون هيكل أعمدة ثابت (<span class="ltr-tok">Schema-less</span>).</td>
+        </tr>
+        <tr>
+          <td>الصف / السجل</td>
+          <td class="td-ltr">Row / Record / Tuple</td>
+          <td class="td-ltr">Document (JSON / BSON)</td>
+          <td>وحدة تخزين البيانات الأساسية؛ مستند بصيغة <span class="ltr-tok">JSON</span> يتكون من أزواج مفتاح وقيمة.</td>
+        </tr>
+        <tr>
+          <td>العمود / الحقل</td>
+          <td class="td-ltr">Column / Attribute</td>
+          <td class="td-ltr">Field (Key-Value Pair)</td>
+          <td>الخاصية الواحدة داخل المستند، ويمكن أن تختلف من مستند لآخر داخل نفس المجموعة.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec-heading">ثانياً: شرح محاور وخطوات المحاضرة الأولى بالترتيب مع الأمثلة والمخرجات</h2>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">1. مراحل تصميم قواعد البيانات التقليدية وحدودها أمام البيانات الضخمة</div>
+        <span class="topic-tag">المحور الأول</span>
+      </div>
+      <div class="desc-box">
+        <strong>الشرح والدور:</strong> تمر قواعد البيانات العلائقية التقليدية (<span class="ltr-tok">RDBMS</span>) بمراحل صارمة تبدأ بجمع المتطلبات (<span class="ltr-tok">Functional &amp; Data Requirements</span>)، ثم التصميم المفاهيمي (<span class="ltr-tok">ER Diagram</span>)، ثم المخطط العلائقي (<span class="ltr-tok">Relational Schema</span>). تفشل هذه الطريقة أو تصبح مكلفة جداً عندما تكون البيانات غير محددة البنية مسبقاً (<span class="ltr-tok">Dynamic Structure</span>)، أو ذات حجم ضخم جداً (<span class="ltr-tok">Big Data</span>)، أو تستقبل ملايين الطلبات في الثانية.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: مشكلة تعدد القيم وتغير البنية في SQL (مشكلة القيم الفارغة Nulls)</div>
+          <pre class="code-box">-- في SQL: لإضافة أكثر من بريد أو هاتف للموظف نضطر لتعديل هيكل الجدول
+ALTER TABLE Users ADD email_2 VARCHAR(100);
+ALTER TABLE Users ADD email_3 VARCHAR(100);</pre>
+          <div class="out-title">المخرج والأثر المعماري (Output / Impact):</div>
+          <pre class="out-box">Result: Table schema locked &amp; altered.
+Side Effect: Thousands of wasted NULL values for users with 1 email + High code maintenance cost.</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: الحل المرن في NoSQL (Schema-less Document)</div>
+          <pre class="code-box">// في MongoDB: كل مستند يحمل حقوله الخاصة دون التأثير على المستندات الأخرى
+Doc 1: {
+  "name": "Ali",
+  "emails": ["ali@mail.com"]
+}
+Doc 2: {
+  "name": "Sara",
+  "emails": ["s1@mail.com", "s2@mail.com"],
+  "degree": "PhD"
+}</pre>
+          <div class="out-title">المخرج والأثر المعماري (Output / Impact):</div>
+          <pre class="out-box">Result: Zero schema migration needed, zero wasted NULL space, instant scalability.</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">2. الأنواع الأربعة الرئيسية لقواعد بيانات NoSQL</div>
+        <span class="topic-tag">المحور الثاني</span>
+      </div>
+      <div class="desc-box">
+        <strong>الشرح والدور:</strong> تعتمد جميع قواعد بيانات <span class="ltr-tok">NoSQL</span> في جوهرها على فكرة المفتاح والقيمة (<span class="ltr-tok">Key-Value</span>)، وتنقسم إلى أربعة أنواع رئيسية حسب شكل القيمة (<span class="ltr-tok">Value</span>) المخزنة، ويركز هذا المقرر على النوع الرابع (<span class="ltr-tok">Document-Oriented</span>) المتمثل في <span class="ltr-tok">MongoDB</span>.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: التمثيل البنيوي للأنواع الأربعة (Key-Value, Wide-Column, Graph)</div>
+          <pre class="code-box">1. Key-Value (Redis):
+   "user:101" --&gt; "Mahmoud"
+
+2. Wide-Column (Cassandra):
+   "row_101" --&gt; { ColFamily1: {...}, ColFamily2: {...} }
+
+3. Graph (Neo4j):
+   (Node:Ali) --[MANAGES]--&gt; (Node:Project_X)</pre>
+          <div class="out-title">المخرج والتطبيق العملي (Output / Use Case):</div>
+          <pre class="out-box">Redis: Ultra-fast caching
+Cassandra: Massive write logs
+Neo4j: Social networks &amp; relationships</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: النوع الرابع Document-Oriented (MongoDB JSON Document)</div>
+          <pre class="code-box">{
+  "_id": 101,
+  "first_name": "Ahmed",
+  "last_name": "Hassan",
+  "skills": ["MongoDB", "Python", "Software Engineering"]
+}</pre>
+          <div class="out-title">المخرج التخزيني (Output):</div>
+          <pre class="out-box">Stored as BSON Document inside Collection (Supports nested arrays &amp; sub-documents).</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">3. التوزيع الأفقي والتجزئة (<span class="ltr-tok">Sharding &amp; Hash Function</span>) ومشكلة البحث العشوائي</div>
+        <span class="topic-tag">المحور الثالث</span>
+      </div>
+      <div class="desc-box">
+        <strong>الشرح والدور:</strong> لتخزين البيانات الضخمة عبر عشرات أو آلاف الخوادم (مثل تخزين بيانات <span class="ltr-tok">Apple</span> على 75,000 خادم)، يقوم النظام بتحويل المفتاح (<span class="ltr-tok">Key</span>) إلى رقم ثم تمريره على دالة التجزئة (<span class="ltr-tok">Hash Function / Modulo %</span>) لتحديد الخادم الذي سيُحفظ فيه السجل.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: توجيه السجلات عبر الخوادم باستخدام دالة باقي القسمة (Modulo)</div>
+          <pre class="code-box">// بافتراض وجود 10 خوادم (من Server 0 إلى Server 9)
+// يتم حساب: Hash(Key) % 10
+Key = "SSN_253" --&gt; Numeric Hash = 4823 --&gt; 4823 % 10 = 3</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">Target Server: Server #3 (Direct O(1) lookup when searching by Key).</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: تقسيم النطاقات (Range Partitioning) والبحث بغير المفتاح</div>
+          <pre class="code-box">// تقسيم ناتج (Hash % 100) على 4 خوادم:
+0..24  --&gt; Server 1  |  25..49 --&gt; Server 2
+50..74 --&gt; Server 3  |  75..99 --&gt; Server 4
+// البحث بالراتب (salary &gt; 10000) بدون Index:</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">Warning: Scatter-Gather Sequential Scan across ALL 4 servers (Solved later using Indexes).</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">4. النسخ الاحتياطي وتزامن البيانات (<span class="ltr-tok">Replication &amp; Eventual Consistency</span>)</div>
+        <span class="topic-tag">المحور الرابع</span>
+      </div>
+      <div class="desc-box">
+        <strong>الشرح والدور:</strong> لضمان عدم فقدان البيانات وتوزيع ضغط القراءة، يعمل الخادم الرئيسي (<span class="ltr-tok">Primary Server</span>) وخلفه نسخ احتياطية متزامنة (<span class="ltr-tok">Secondary / Mirror Servers</span>). تتم جميع عمليات التعديل (<span class="ltr-tok">Write</span>) على الرئيسي أولاً ثم تنتقل للنسخ الاحتياطية، بينما يمكن القراءة (<span class="ltr-tok">Read</span>) من أي خادم.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: مسار عملية التعديل (Write Operation Flow)</div>
+          <pre class="code-box">1. Client sends: Update Salary = 15000 --&gt; Primary Node
+2. Primary Node updates data &amp; replicates asynchronously to Secondary Nodes</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{ "acknowledged": true, "primaryUpdated": true, "replicationStatus": "In-Progress" }</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: ظاهرة القراءة قبل اكتمال النسخ (Stale Read / Eventual Consistency)</div>
+          <pre class="code-box">// في نفس اللحظة (قبل اكتمال النسخ للخادم الاحتياطي رقم 2):
+Client B reads Salary from Secondary Node #2</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">Returned Value: 12000 (Old value until replication sync completes milliseconds later).</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">5. خطوات إعداد بيئة العمل السحابية (<span class="ltr-tok">MongoDB Atlas Setup</span>)</div>
+        <span class="topic-tag">المحور الخامس</span>
+      </div>
+      <div class="desc-box">
+        <strong>الشرح والدور:</strong> إنشاء حساب سحابي مجاني على منصة <span class="ltr-tok">MongoDB Atlas</span> (المستضافة على <span class="ltr-tok">AWS</span>)، وحجز عنقود مجاني (<span class="ltr-tok">Free Tier M0 - 512MB</span>)، وتهيئة مستخدم قاعدة البيانات، والسماح بالوصول الشبكي، وتحميل البيانات التجريبية.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: مواصفات الحصة المجانية وإنشاء المستخدم (Database Access)</div>
+          <pre class="code-box">1. Cloud Tier: Free Shared (512 MB Storage, Max 100 DBs, Max 500 Collections)
+2. Region: AWS Bahrain (me-south-1) | Cluster Name: Cluster0
+3. Database Access -&gt; Add User: username="usr_courses", password="&lt;Generated&gt;"</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">Status: Cluster0 Active | User 'usr_courses' created with Read/Write permissions.</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: تهيئة الشبكة وتحميل البيانات التجريبية (Network &amp; Sample Data)</div>
+          <pre class="code-box">1. Network Access -&gt; Add IP Address -&gt; Allow Access From Anywhere (0.0.0.0/0)
+2. Database -&gt; (...) -&gt; Load Sample Dataset
+3. Connect -&gt; Compass -&gt; Copy Connection String</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">Sample Databases loaded (sample_mflix, sample_supplies, etc.) + Connection URI ready.</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">6. ربط أدوات التطوير المحلية (<span class="ltr-tok">MongoDB Compass &amp; VS Code Extension</span>)</div>
+        <span class="topic-tag">المحور السادس</span>
+      </div>
+      <div class="desc-box">
+        <strong>الشرح والدور:</strong> تشغيل الواجهة الرسومية <span class="ltr-tok">MongoDB Compass</span> لإدارة وتصفح البيانات بصرياً، وتثبيت إضافة <span class="ltr-tok">MongoDB for VS Code</span> لكتابة وتجربة الاستعلامات (<span class="ltr-tok">Playgrounds</span>) مباشرة من محرر الأكواد.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: الاتصال عبر واجهة MongoDB Compass</div>
+          <pre class="code-box">1. Open MongoDB Compass (Portable / Installed)
+2. Paste URI &amp; replace &lt;password&gt; (remove angle brackets &lt; &gt;)
+3. Click "Connect"</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">Connected to Cluster0.mongodb.net -&gt; GUI tree displays Databases &amp; Collections.</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: الاتصال عبر إضافة VS Code</div>
+          <pre class="code-box">1. VS Code Extensions (Ctrl+Shift+X) -&gt; Install "MongoDB for VS Code"
+2. Click MongoDB Leaf Icon -&gt; Add Connection -&gt; Connect with Connection String
+3. Paste URI + Press Enter</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">MongoDB: Connected! Ready to create and execute .mongodb.js Playgrounds.</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="expert-panel">
+      <div class="expert-head">💡 نصائح الخبير للامتحان والتطبيق العملي (أهم نقاط المحاضرة الأولى)</div>
+      <ul class="expert-items">
+        <li><strong>خطأ شائع في <span class="ltr-tok">Connection String</span>:</strong> عند نسخ رابط الاتصال من <span class="ltr-tok">MongoDB Atlas</span>، يضع النظام كلمة المرور هكذا <span class="ltr-tok">&lt;password&gt;</span>؛ يجب حذف علامتي الأصغر والأكبر <span class="ltr-tok">&lt; &gt;</span> بالكامل ووضع كلمة المرور مكانها، وإلا سيفشل الاتصال برسالة خطأ مصادقة (<span class="ltr-tok">Authentication Failed</span>).</li>
+        <li><strong>الفرق بين أداة الإدارة وخادم البيانات:</strong> برنامج <span class="ltr-tok">MongoDB Compass</span> هو مجرد واجهة رسومية (<span class="ltr-tok">GUI Client</span>) وليس خادم قاعدة البيانات نفسه؛ الخادم الفعلي إما سحابي (<span class="ltr-tok">Atlas</span>) أو محلي (<span class="ltr-tok">MongoDB Community Server</span>).</li>
+        <li><strong>مفهوم <span class="ltr-tok">Schema-less</span>:</strong> لا يعني غياب التنظيم، بل يعني أن كل مستند (<span class="ltr-tok">Document</span>) داخل نفس المجموعة (<span class="ltr-tok">Collection</span>) مستقل بحقوله، مما يلغي الحاجة لتعديل هيكل الجدول (<span class="ltr-tok">ALTER TABLE</span>) أو إهدار المساحة في قيم <span class="ltr-tok">NULL</span>.</li>
+        <li><strong>قيود البحث بدون فهرس:</strong> في قواعد بيانات <span class="ltr-tok">NoSQL</span> الموزعة، البحث باستخدام المفتاح الأساسي (<span class="ltr-tok">Key</span>) مباشر وسريع جداً عبر دالة <span class="ltr-tok">Hash</span>، أما البحث بأي حقل آخر بدون إنشاء <span class="ltr-tok">Index</span> فيتطلب فحصاً تسلسلياً (<span class="ltr-tok">Sequential Scan</span>) لجميع المستندات عبر كل الخوادم.</li>
+      </ul>
+    </div>
+
+    <h2 class="sec-heading">ثالثاً: بنك الأسئلة التدريبية الشاملة على المحاضرة الأولى بالإجابات</h2>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الأول: ما المقصود بمصطلح <span class="ltr-tok">Schema-less</span> في قواعد بيانات <span class="ltr-tok">NoSQL</span>، وكيف يحل مشكلة القيم الفارغة (<span class="ltr-tok">NULL Values</span>) الموجودة في <span class="ltr-tok">SQL</span>؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> يعني <span class="ltr-tok">Schema-less</span> عدم وجود هيكل أعمدة ثابت ومُجبر على جميع السجلات؛ حيث يمكن لكل مستند (<span class="ltr-tok">Document</span>) داخل نفس المجموعة (<span class="ltr-tok">Collection</span>) أن يحتوي على حقول مختلفة تناسب بياناته الفعلية فقط، فلا نضطر لحجز أعمدة فارغة (<span class="ltr-tok">NULL</span>) لباقي السجلات كما يحدث في الجداول العلائقية.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الثاني: اذكر الأنواع الأربعة الرئيسية لقواعد بيانات <span class="ltr-tok">NoSQL</span> مع ذكر مثال برمجي واحد لكل نوع، وتحديد أي نوع تنتمي إليه <span class="ltr-tok">MongoDB</span>.</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <br>1. <strong>Key-Value Store:</strong> مثل <span class="ltr-tok">Redis</span> و <span class="ltr-tok">Amazon DynamoDB</span>.
+        <br>2. <strong>Wide-Column Store:</strong> مثل <span class="ltr-tok">Apache Cassandra</span> و <span class="ltr-tok">Google Bigtable</span> و <span class="ltr-tok">HBase</span>.
+        <br>3. <strong>Graph Database:</strong> مثل <span class="ltr-tok">Neo4j</span>.
+        <br>4. <strong>Document-Oriented Database:</strong> مثل <span class="ltr-tok">MongoDB</span> (وهو النوع المعتمد في هذا المقرر).
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الثالث: كيف تقوم قواعد بيانات <span class="ltr-tok">NoSQL</span> بتوزيع البيانات الضخمة عبر عدد كبير من الخوادم (<span class="ltr-tok">Sharding</span>)، وما التحدي الذي يظهر عند البحث بحقل غير المفتاح الأساسي؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> تقوم بتحويل قيمة المفتاح (<span class="ltr-tok">Key</span>) إلى رقم ثم تمريره على دالة تجزئة (<span class="ltr-tok">Hash Function</span> مثل باقي القسمة <span class="ltr-tok">Modulo</span>) لتحديد رقم الخادم المستهدف مباشرة. أما عند البحث بحقل آخر غير المفتاح (مثل الراتب أو الاسم)، فلا يستطيع النظام معرفة مكان السجل عشوائياً، فيضطر لإجراء فحص تسلسلي (<span class="ltr-tok">Sequential Scan</span>) على جميع السجلات في كافة الخوادم ما لم يتم إنشاء فهرس (<span class="ltr-tok">Index</span>) مسبقاً على ذلك الحقل.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الرابع: لماذا قد يقرأ مستخدم قيمة قديمة لراتب موظف مباشرة بعد قيام مستخدم آخر بتحديث الراتب في بيئة خوادم موزعة (<span class="ltr-tok">Replication</span>)؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> لأن عمليات التعديل (<span class="ltr-tok">Write</span>) تُنفذ أولاً على الخادم الرئيسي (<span class="ltr-tok">Primary Server</span>) ثم تُنسخ لاحقاً إلى الخوادم الاحتياطية (<span class="ltr-tok">Mirror / Secondary Servers</span>) في الخلفية؛ فإذا تمت عملية القراءة (<span class="ltr-tok">Read</span>) من خادم احتياطي قبل وصول التحديث إليه بثوانٍ أو أجزاء من الثانية، ستظهر القيمة القديمة مؤقتاً (وهي ظاهرة موجودة في قواعد البيانات العلائقية وغير العلائقية الموزعة على حد سواء).
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الخامس: ما هي حدود المساحة وعدد قواعد البيانات والمجموعات المتاحة في الباقة المجانية (<span class="ltr-tok">Free Tier</span>) على منصة <span class="ltr-tok">MongoDB Atlas</span>؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> توفر الباقة المجانية مساحة تخزين قدرها <span class="ltr-tok">512 MB</span>، وتسمح بإنشاء بحد أقصى <span class="ltr-tok">100 Databases</span>، وبحد أقصى إجمالي <span class="ltr-tok">500 Collections</span> موزعة على جميع قواعد البيانات داخل العنقود (<span class="ltr-tok">Cluster</span>).
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال السادس: طالب قام بنسخ رابط الاتصال من <span class="ltr-tok">MongoDB Atlas</span> ووضع كلمة مروره <span class="ltr-tok">Pass123</span> ليصبح الرابط كالتالي، ففشل الاتصال. اكتشف الخطأ وصححه:
+        <pre class="code-box">mongodb+srv://admin:&lt;Pass123&gt;@cluster0.xyz.mongodb.net/</pre>
+      </div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> الخطأ هو ترك علامتي الأصغر والأكبر <span class="ltr-tok">&lt; &gt;</span> حول كلمة المرور، حيث يعتبرهما النظام جزءاً من كلمة المرور.
+        <br><strong>الصيغة الصحيحة:</strong>
+        <pre class="out-box">mongodb+srv://admin:Pass123@cluster0.xyz.mongodb.net/</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LECTURE 2 CONTENT                                                     -->
+  <!-- ===================================================================== -->
+  <section class="lecture-section" id="lecture-2">
+    <div class="lecture-divider-banner">📗 المحاضرة الثانية (Lecture 2): بنية مستندات JSON وأنواع البيانات وفلاتر الاستعلام</div>
+
+    <h2 class="sec-heading">أولاً: تشريح مستند <span class="ltr-tok">JSON</span> وفلتر الاستعلام</h2>
+
+    <p style="margin-bottom: 12px;">
+      تُخزن البيانات وتُكتب شروط البحث (<span class="ltr-tok">Filters</span>) في <span class="ltr-tok">MongoDB</span> بصيغة <span class="ltr-tok">JSON / BSON</span> التي تُقرأ من <strong>اليسار إلى اليمين</strong> على هيئة أزواج من المفتاح والقيمة (<span class="ltr-tok">"Key": Value</span>) محصورة بين أقواس معقوفة:
+    </p>
+
+    <div class="anatomy-strip"><span style="color:#fbbf24;">{</span>
+  <span style="color:#38bdf8;">"ssn"</span><span style="color:#fb7185;">:</span> <span style="color:#34d399;">101</span><span style="color:#fb923c;">,</span>
+  <span style="color:#38bdf8;">"fname"</span><span style="color:#fb7185;">:</span> <span style="color:#34d399;">"Ahmed"</span><span style="color:#fb923c;">,</span>
+  <span style="color:#38bdf8;">"mobiles"</span><span style="color:#fb7185;">:</span> <span style="color:#7dd3fc;">[ "010123456", "011987654" ]</span><span style="color:#fb923c;">,</span>
+  <span style="color:#38bdf8;">"address"</span><span style="color:#fb7185;">:</span> <span style="color:#c084fc;">{ "city": "Cairo", "zip": 11511 }</span>
+<span style="color:#fbbf24;">}</span></div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 7%;">#</th>
+          <th style="width: 18%;">الرمز / المكون</th>
+          <th style="width: 24%;">المصطلح التقني</th>
+          <th>التعريف الدقيق والقاعدة القياسية في JSON</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-ltr">1</td>
+          <td class="td-ltr">{</td>
+          <td class="td-ltr">Opening Curly Brace</td>
+          <td><strong>قوس بداية المستند أو الكائن:</strong> يعلن عن بدء تعريف مستند JSON أو شرط فلتر جديد.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">2</td>
+          <td class="td-ltr">"Key"</td>
+          <td class="td-ltr">Key / Field Name</td>
+          <td><strong>اسم الحقل (المفتاح):</strong> يجب أن يكون نصاً محصوراً بين <strong>علامتي تنصيص مزدوجتين <span class="ltr-tok">" "</span></strong> فقط، وفريداً داخل نفس المستوى، وحساساً لحالة الأحرف.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">3</td>
+          <td class="td-ltr">:</td>
+          <td class="td-ltr">Colon Separator</td>
+          <td><strong>النقطتان الرأسيتان:</strong> تفصل بين اسم المفتاح (<span class="ltr-tok">"Key"</span>) على اليسار وقيمته (<span class="ltr-tok">Value</span>) على اليمين.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">4</td>
+          <td class="td-ltr">Value</td>
+          <td class="td-ltr">Data Value (6 Types)</td>
+          <td><strong>القيمة المخزنة:</strong> يجب أن تنتمي لأحد أنواع البيانات الستة المعتمدة في JSON (<span class="ltr-tok">String, Number, Boolean, Array, Object, null</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">5</td>
+          <td class="td-ltr">,</td>
+          <td class="td-ltr">Comma Separator</td>
+          <td><strong>الفاصلة:</strong> تفصل بين كل زوج <span class="ltr-tok">"Key": Value</span> والزوج الذي يليه (<strong>ممنوع</strong> وضع فاصلة بعد آخر عنصر في المستند).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">6</td>
+          <td class="td-ltr">[ ... ]</td>
+          <td class="td-ltr">Nested Array</td>
+          <td><strong>المصفوفة المتداخلة:</strong> تُحاط بأقواس مربعة لتخزين قيم متعددة في حقل واحد (مثل أرقام الهواتف أو مصفوفة شروط <span class="ltr-tok">$and</span> / <span class="ltr-tok">$or</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">7</td>
+          <td class="td-ltr">{ ... }</td>
+          <td class="td-ltr">Nested Object</td>
+          <td><strong>الكائن المتداخل (Sub-document):</strong> مستند داخلي يُستخدم لتمثيل البيانات المركبة (مثل العنوان) أو معاملات الفلترة (مثل <span class="ltr-tok">{ "$gt": 5 }</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">8</td>
+          <td class="td-ltr">}</td>
+          <td class="td-ltr">Closing Curly Brace</td>
+          <td><strong>قوس نهاية المستند أو الكائن:</strong> يغلق المستند ويجب أن يتطابق عدد أقواس الإغلاق مع أقواس الفتح.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="rule-callout">
+      <strong>تنبيه أكاديمي هام: الفرق بين التنسيق القياسي (<span class="ltr-tok">Standard JSON</span>) والتصحيح التلقائي للمحررات (<span class="ltr-tok">VS Code / Compass</span>):</strong>
+      محررات الكود الحديثة مثل <span class="ltr-tok">VS Code</span> و <span class="ltr-tok">MongoDB Compass</span> قد تتساهل وتقوم بتصحيح أسماء الحقول المكتوبة بدون علامات تنصيص <span class="ltr-tok">{ name: "Ali" }</span> أو بعلامات مفردة <span class="ltr-tok">{ 'name': 'Ali' }</span> تلقائياً عند الحفظ. <strong>ولكن في معيار JSON القياسي (وفي الامتحان)</strong>، يُعدّ ذلك خطأً نحوياً (<span class="ltr-tok">Syntax Error</span>)؛ إذ يشترط المعيار القياسي استخدام <strong>علامات التنصيص المزدوجة <span class="ltr-tok">" "</span> حصراً</strong>.
+    </div>
+
+    <h2 class="sec-heading">ثانياً: شرح مفاهيم المحاضرة وأنواع البيانات وفلاتر الاستعلام بالترتيب مع الأمثلة والمخرجات</h2>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">1. بنية مستند <span class="ltr-tok">JSON</span> وقواعد التنسيق القياسي: <span class="ltr-tok">Standard JSON Format</span></div>
+        <span class="topic-tag">قواعد البناء (Syntax Rules)</span>
+      </div>
+      <div class="desc-box">
+        <strong>القاعدة والدور:</strong> يُكتب المستند داخل <span class="ltr-tok">{ }</span> على هيئة أزواج <span class="ltr-tok">"Key": Value</span>. يُشترط أن تكون المفاتيح نصوصاً داخل علامات تنصيص مزدوجة <span class="ltr-tok">" "</span> (وليس مفردة <span class="ltr-tok">' '</span>)، وألا يتكرر اسم المفتاح في نفس المستوى، مع مراعاة حساسية حالة الأحرف (<span class="ltr-tok">"name"</span> يختلف عن <span class="ltr-tok">"Name"</span>).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: مستند JSON قياسي سليم (تنصيص مزدوج ومفاتيح فريدة)</div>
+          <pre class="code-box">{
+  "id": 10,
+  "name": "Sara",
+  "Name": "Sara Ali"
+}</pre>
+          <div class="out-title">المخرج / النتيجة (Result):</div>
+          <pre class="out-box">Valid Standard JSON Document (3 distinct keys: "id", "name", "Name")</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: مستند خاطئ (استخدام تنصيص مفرد <span class="ltr-tok">' '</span> ومفتاح مكرر)</div>
+          <pre class="code-box">{
+  'name': "Ali",
+  "age": 25,
+  "age": 30
+}</pre>
+          <div class="out-title" style="color:var(--accent-rose);">المخرج / النتيجة (Error / Warning):</div>
+          <pre class="err-box">SyntaxError: Single quotes ('name') invalid in Standard JSON + Duplicate key ("age") overwrites previous value</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">2. أنواع البيانات الستة في <span class="ltr-tok">JSON</span>: <span class="ltr-tok">JSON Data Types</span></div>
+        <span class="topic-tag">أنواع البيانات (Data Types)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> يدعم معيار JSON القياسي <strong>6 أنواع بيانات فقط</strong> (ولا يوجد به نوع <span class="ltr-tok">char</span> منفصل أو نوع <span class="ltr-tok">date</span> أصلي):
+      </div>
+      <div class="rule-callout">
+        1. <span class="ltr-tok">String</span>: نص بين <span class="ltr-tok">" "</span> (ولكتابة تنصيص داخله نستخدم <span class="ltr-tok">"</span>).<br>
+        2. <span class="ltr-tok">Number</span>: رقم صحيح أو عشري بدون علامات تنصيص (مثل <span class="ltr-tok">25</span> أو <span class="ltr-tok">7.5</span>).<br>
+        3. <span class="ltr-tok">Boolean</span>: قيمة منطقية بأحرف صغيرة حصراً: <span class="ltr-tok">true</span> أو <span class="ltr-tok">false</span>.<br>
+        4. <span class="ltr-tok">Array</span>: مصفوفة <span class="ltr-tok">[ ]</span> تضم قيماً متجانسة أو مختلفة الأنواع.<br>
+        5. <span class="ltr-tok">Object</span>: مستند متداخل <span class="ltr-tok">{ }</span> يحتوي أزواج مفتاح وقيمة.<br>
+        6. <span class="ltr-tok">null</span>: قيمة فارغة بأحرف صغيرة حصراً: <span class="ltr-tok">null</span>.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: مستند موظف متكامل (<span class="ltr-tok">Employee Document</span>)</div>
+          <pre class="code-box">{
+  "ssn": 12345,
+  "fname": "Cam",
+  "mname": null,
+  "lname": "Nour",
+  "gender": "F",
+  "mobiles": ["010112233", "012445566"],
+  "hasCar": true,
+  "dno": 14
+}</pre>
+          <div class="out-title">المخرج (Stored Document Structure):</div>
+          <pre class="out-box">Valid BSON/JSON Document (Uses Number, String, null, Array, Boolean)</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: مستند مجموعة الكتب (<span class="ltr-tok">Nested Array of Objects</span>)</div>
+          <pre class="code-box">{
+  "books": [
+    {
+      "id": "B01",
+      "language": "English",
+      "edition": 3,
+      "authors": ["Elmasri", "Navathe"]
+    }
+  ]
+}</pre>
+          <div class="out-title">المخرج (Stored Document Structure):</div>
+          <pre class="out-box">Valid Nested Document (Object -&gt; Array -&gt; Object -&gt; Array of Strings)</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">3. عوامل المساواة والمقارنة في الفلاتر: <span class="ltr-tok">$eq</span> , <span class="ltr-tok">$gt</span> , <span class="ltr-tok">$gte</span> , <span class="ltr-tok">$lt</span> , <span class="ltr-tok">$lte</span> , <span class="ltr-tok">$ne</span></div>
+        <span class="topic-tag">فلاتر المقارنة (Comparison)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> تُستخدم لكتابة شروط البحث (المقابلة لجملة <span class="ltr-tok">WHERE</span> في SQL) بوضع معامل المقارنة المسبوق بـ <span class="ltr-tok">$</span> داخل كائن متداخل كقيمة للحقل. <strong>قاعدة حاسمة:</strong> يجب أن يطابق نوع البيانات في الفلتر نوعها المخزن في قاعدة البيانات (<span class="ltr-tok">14</span> كرقم يختلف عن <span class="ltr-tok">"14"</span> كنص).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: شرط المساواة الضمني والصريح (<span class="ltr-tok">dno == 14</span>)</div>
+          <pre class="code-box">// الصيغة المختصرة (Implicit Equality):
+{ "dno": 14 }
+
+// الصيغة الصريحة (Explicit $eq):
+{ "dno": { "$eq": 14 } }</pre>
+          <div class="out-title">المخرج (Matching Behavior):</div>
+          <pre class="out-box">Matches documents where numeric field dno equals 14 (Ignores "14" string)</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: فلاتر النطاق وعدم المساواة (<span class="ltr-tok">$gt</span>, <span class="ltr-tok">$ne</span>, <span class="ltr-tok">$gte/$lte</span>)</div>
+          <pre class="code-box">// رقم القسم أكبر من 5 ولا يساوي 8:
+{ "dno": { "$gt": 5, "$ne": 8 } }
+
+// الراتب بين 19000 و 79000 شاملة الحدود:
+{ "salary": { "$gte": 19000, "$lte": 79000 } }</pre>
+          <div class="out-title">المخرج (Matching Behavior):</div>
+          <pre class="out-box">Matches documents satisfying all comparison bounds on the field</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">4. العوامل المنطقية في الفلاتر: <span class="ltr-tok">$and</span> , <span class="ltr-tok">$or</span> , <span class="ltr-tok">$not</span></div>
+        <span class="topic-tag">العوامل المنطقية (Logical Operators)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> ربط عدة شروط منطقية معاً أو نفيها:
+      </div>
+      <div class="rule-callout">
+        • <strong><span class="ltr-tok">$and</span> (الربط بـ "و"):</strong> يمكن كتابته ضمنياً بفصل الحقول بفاصلة <span class="ltr-tok">{ "fname": "Cam", "gender": "F" }</span> أو صراحة كمصفوفة <span class="ltr-tok">{ "$and": [ { ... }, { ... } ] }</span> (وتكون الصيغة الصريحة إجبارية إذا تكرر نفس الحقل في شرطين معقدين).<br>
+        • <strong><span class="ltr-tok">$or</span> (الربط بـ "أو"):</strong> يأخذ دائماً مصفوفة شروط <span class="ltr-tok">{ "$or": [ { شرط1 }, { شرط2 } ] }</span> حتى لو كانت الشروط على نفس الحقل. وعند دمج <span class="ltr-tok">AND</span> و <span class="ltr-tok">OR</span> نبدأ بتقسيم التعبير حسب المعامل الخارجي الأقوى أولاً.<br>
+        • <strong><span class="ltr-tok">$not</span> (النفي):</strong> ينفي نتيجة معامل المقارنة الذي يليه مباشرة <span class="ltr-tok">{ "dno": { "$not": { "$gte": 5 } } }</span>.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: شرط مركب بـ <span class="ltr-tok">$and</span> الصريح (<span class="ltr-tok">fname == "Cam" AND gender == "F"</span>)</div>
+          <pre class="code-box">{
+  "$and": [
+    { "fname": "Cam" },
+    { "gender": "F" }
+  ]
+}</pre>
+          <div class="out-title">المخرج (Matching Behavior):</div>
+          <pre class="out-box">Matches female employees whose first name is exactly "Cam"</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: دمج <span class="ltr-tok">$or</span> مع نطاق، ومثال على النفي <span class="ltr-tok">$not</span></div>
+          <pre class="code-box">// (dno بين 14 و 16) أو (salary == 7.5):
+{
+  "$or": [
+    { "dno": { "$gte": 14, "$lte": 16 } },
+    { "salary": 7.5 }
+  ]
+}
+// نفي الشرط (dno ليست &gt;= 5):
+{ "dno": { "$not": { "$gte": 5 } } }</pre>
+          <div class="out-title">المخرج (Matching Behavior):</div>
+          <pre class="out-box">First: Matches (14 &lt;= dno &lt;= 16) OR (salary == 7.5)
+Second: Matches dno &lt; 5 (or docs where dno is missing)</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">5. عوامل التحقق من الوجود والانتماء لمجموعة: <span class="ltr-tok">$exists</span> , <span class="ltr-tok">$in</span> , <span class="ltr-tok">$nin</span></div>
+        <span class="topic-tag">الوجود والمجموعات (Existence &amp; Sets)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> نظراً لأن مستندات MongoDB مرنة البنية (<span class="ltr-tok">Schema-less</span>)، يُستخدم <span class="ltr-tok">$exists</span> للتحقق من وجود حقل معين داخل المستند (<span class="ltr-tok">true</span>) أو غيابه (<span class="ltr-tok">false</span>). بينما يُستخدم <span class="ltr-tok">$in</span> كاختصار أنيق لعدة شروط مساواة متصلة بـ <span class="ltr-tok">$or</span>، ويُستخدم <span class="ltr-tok">$nin</span> لاستبعاد قائمة قيم.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: جلب الموظفين المستمرين بالخدمة (ليس لديهم حقل <span class="ltr-tok">end_date</span>)</div>
+          <pre class="code-box">{ "end_date": { "$exists": false } }</pre>
+          <div class="out-title">المخرج (Matching Behavior):</div>
+          <pre class="out-box">Returns all active employee documents that do not contain the "end_date" key</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: البحث ضمن قائمة أقسام (<span class="ltr-tok">$in</span>) أو استبعادها (<span class="ltr-tok">$nin</span>)</div>
+          <pre class="code-box">// رقم القسم 5 أو 6 أو 10 أو 12:
+{ "dno": { "$in": [5, 6, 10, 12] } }
+
+// رقم القسم ليس 5 ولا 6:
+{ "dno": { "$nin": [5, 6] } }</pre>
+          <div class="out-title">المخرج (Matching Behavior):</div>
+          <pre class="out-box">$in: Matches if dno equals any value in [5, 6, 10, 12]
+$nin: Matches if dno is neither 5 nor 6</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">6. عامل البحث المتكامل داخل المصفوفات: <span class="ltr-tok">$all</span></div>
+        <span class="topic-tag">فلاتر المصفوفات (Array Queries)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> يُستخدم للبحث داخل حقل من نوع مصفوفة (<span class="ltr-tok">Array</span>)، بحيث يطابق المستندات التي تحتوي مصفوفتها على <strong>جميع العناصر المحددة معاً</strong>، بغض النظر عن ترتيبها داخل المصفوفة أو وجود عناصر إضافية أخرى معها.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: الطلاب المسجلون في مادتي <span class="ltr-tok">"CS"</span> و <span class="ltr-tok">"IT"</span> معاً</div>
+          <pre class="code-box">{ "classes": { "$all": ["CS", "IT"] } }</pre>
+          <div class="out-title">المخرج (Matching Behavior):</div>
+          <pre class="out-box">Matches: { "name": "Omar", "classes": ["IT", "IS", "CS"] }
+Ignores: { "name": "Huda", "classes": ["CS", "Math"] }</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: المشاريع التي تُنفذ في مدينتي <span class="ltr-tok">"Cairo"</span> و <span class="ltr-tok">"Alex"</span> معاً</div>
+          <pre class="code-box">{ "locations": { "$all": ["Cairo", "Alex"] } }</pre>
+          <div class="out-title">المخرج (Matching Behavior):</div>
+          <pre class="out-box">Matches project documents whose "locations" array contains both "Cairo" and "Alex"</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="expert-panel">
+      <div class="expert-head">💡 نصائح الخبير وتنبيهات الامتحان (أخطاء شائعة يجب تجنبها)</div>
+      <ul class="expert-items">
+        <li><strong>علامات التنصيص المزدوجة <span class="ltr-tok">" "</span> في JSON القياسي:</strong> لا تعتمد على تساهل برامج مثل <span class="ltr-tok">VS Code</span>؛ في الامتحان يجب وضع <strong>جميع المفاتيح</strong> (وجميع النصوص) داخل علامات تنصيص مزدوجة <span class="ltr-tok">" "</span>، وعدم استخدام <span class="ltr-tok">' '</span> أو ترك المفتاح بدون تنصيص.</li>
+        <li><strong>تطابق نوع البيانات (<span class="ltr-tok">14</span> مقابل <span class="ltr-tok">"14"</span>):</strong> إذا خُزّن رقم القسم كـ <span class="ltr-tok">Number</span> هكذا <span class="ltr-tok">"dno": 14</span>، فإن البحث عنه كنص <span class="ltr-tok">{ "dno": "14" }</span> سيفشل ولن يُرجع أي نتيجة! تأكد دائماً من نوع القيمة المطلوبة.</li>
+        <li><strong>حساسية حالة الأحرف (<span class="ltr-tok">true</span> / <span class="ltr-tok">false</span> / <span class="ltr-tok">null</span>):</strong> الكلمات المحجوزة <span class="ltr-tok">true</span> و <span class="ltr-tok">false</span> و <span class="ltr-tok">null</span> تُكتب بأحرف صغيرة دائماً (كتابة <span class="ltr-tok">True</span> أو <span class="ltr-tok">NULL</span> خطأ نحوي). وكذلك أسماء الحقول والقيم النصية حساسة لحالة الأحرف (<span class="ltr-tok">"M"</span> تختلف عن <span class="ltr-tok">"m"</span>).</li>
+        <li><strong>الفارق الدقيق بين <span class="ltr-tok">$in</span> و <span class="ltr-tok">$all</span>:</strong> معامل <span class="ltr-tok">$in</span> يعمل بمنطق <strong>"أو" (<span class="ltr-tok">OR</span>)</strong>؛ أي يكفي تطابق عنصر <strong>واحد</strong> على الأقل من القائمة. أما <span class="ltr-tok">$all</span> فيعمل بمنطق <strong>"و" (<span class="ltr-tok">AND</span>)</strong>؛ أي يشترط وجود <strong>جميع</strong> عناصر القائمة داخل المصفوفة.</li>
+        <li><strong>صياغة <span class="ltr-tok">$or</span> إجبارية كمصفوفة حتى على نفس الحقل:</strong> في <span class="ltr-tok">$and</span> يمكنك اختصار الشروط على نفس الحقل في كائن واحد <span class="ltr-tok">{ "dno": { "$gte": 14, "$lte": 16 } }</span>، أما في <span class="ltr-tok">$or</span> فلا يمكن اختصارها في كائن واحد، بل <strong>يجب</strong> كتابتها كمصفوفة كائنات: <span class="ltr-tok">{ "$or": [ { "dno": 5 }, { "dno": 6 } ] }</span> (أو استخدام <span class="ltr-tok">$in</span>).</li>
+      </ul>
+    </div>
+
+    <h2 class="sec-heading">ثالثاً: بنك الأسئلة التدريبية بالإجابات النموذجية والمخرجات</h2>
+
+    <div class="qa-card">
+      <div class="q-head">س1: استخرج 4 أخطاء نحوية (<span class="ltr-tok">Syntax Errors</span>) في مستند <span class="ltr-tok">JSON</span> القياسي التالي، ثم أعد كتابته بشكل صحيح:
+        <pre class="code-box">{
+  emp_id: 202,
+  'name': "Khaled",
+  "active": True,
+  "bonus": null,
+}</pre>
+      </div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong><br>
+        1. المفتاح <span class="ltr-tok">emp_id</span> مكتوب بدون علامات تنصيص مزدوجة.<br>
+        2. المفتاح <span class="ltr-tok">'name'</span> محاط بعلامات تنصيص مفردة بدلاً من المزدوجة.<br>
+        3. القيمة المنطقية <span class="ltr-tok">True</span> تبدأ بحرف كبير، والصحيح <span class="ltr-tok">true</span> بأحرف صغيرة.<br>
+        4. وجود فاصلة زائدة (<span class="ltr-tok">Trailing Comma</span>) بعد آخر عنصر <span class="ltr-tok">"bonus": null,</span>.
+        <pre class="out-box">{
+  "emp_id": 202,
+  "name": "Khaled",
+  "active": true,
+  "bonus": null
+}</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س2: اكتب مستند <span class="ltr-tok">JSON</span> قياسياً يمثل طالباً (<span class="ltr-tok">Student</span>) يحمل البيانات التالية: الرقم الجامعي <span class="ltr-tok">5001</span>، الاسم <span class="ltr-tok">"Laila"</span>، متخرج <span class="ltr-tok">false</span>، المواد المسجلة <span class="ltr-tok">"DB"</span> و <span class="ltr-tok">"SE"</span>، ومشروع التخرج غير محدد بعد (<span class="ltr-tok">null</span>).</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <pre class="code-box">{
+  "student_id": 5001,
+  "name": "Laila",
+  "graduated": false,
+  "courses": ["DB", "SE"],
+  "graduation_project": null
+}</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س3: حوّل شرط الاستعلام التالي إلى فلتر <span class="ltr-tok">MongoDB JSON</span> قياسي:
+        <pre class="code-box">WHERE (dno = 5 AND salary &gt; 4000) OR (gender = 'F' AND end_date IS NULL)</pre>
+      </div>
+      <div class="a-panel">
+        <strong>الإجابة (نبدأ بالتقسيم حسب المعامل الخارجي الأقوى <span class="ltr-tok">$or</span>):</strong>
+        <pre class="code-box">{
+  "$or": [
+    {
+      "$and": [
+        { "dno": 5 },
+        { "salary": { "$gt": 4000 } }
+      ]
+    },
+    {
+      "$and": [
+        { "gender": "F" },
+        { "end_date": { "$exists": false } }
+      ]
+    }
+  ]
+}</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س4: اكتب فلتر <span class="ltr-tok">MongoDB</span> لجلب الموظفين الذين لا ينتمون للأقسام <span class="ltr-tok">1</span> أو <span class="ltr-tok">2</span> أو <span class="ltr-tok">3</span>، وفي نفس الوقت لا يقل راتبهم عن <span class="ltr-tok">5000</span> (باستخدام <span class="ltr-tok">$not</span>).</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <pre class="code-box">{
+  "$and": [
+    { "dno": { "$nin": [1, 2, 3] } },
+    { "salary": { "$not": { "$lt": 5000 } } }
+  ]
+}</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س5: ما الفرق في النتيجة بين الاستعلامين التاليين على مجموعة الطلاب؟
+        <pre class="code-box">// Query A:
+db.students.find({ "skills": { "$in": ["Python", "SQL"] } });
+
+// Query B:
+db.students.find({ "skills": { "$all": ["Python", "SQL"] } });</pre>
+      </div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong><br>
+        • <strong><span class="ltr-tok">Query A ($in)</span>:</strong> يُرجع الطلاب الذين يمتلكون مهارة <span class="ltr-tok">"Python"</span> <strong>أو</strong> مهارة <span class="ltr-tok">"SQL"</span> (يكفي وجود إحداهما أو كلتيهما).<br>
+        • <strong><span class="ltr-tok">Query B ($all)</span>:</strong> يُرجع <strong>فقط</strong> الطلاب الذين يمتلكون المهارتين <span class="ltr-tok">"Python"</span> <strong>و</strong> <span class="ltr-tok">"SQL"</span> معاً في مصفوفة <span class="ltr-tok">skills</span> الخاصة بهم.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س6: إذا كان لدينا مستند مخزن كالتالي: <span class="ltr-tok">{ "_id": 1, "code": 100 }</span>، فماذا سيكون مخرج تنفيذ <span class="ltr-tok">db.items.find({ "code": "100" })</span>؟ ولماذا؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> سيكون المخرج <strong>فارغاً (<span class="ltr-tok">[]</span> / لا توجد نتائج مطابقة)</strong>؛ لأن القيمة المخزنة في قاعدة البيانات هي من نوع رقم (<span class="ltr-tok">Number: 100</span>)، بينما القيمة المطلوبة في الفلتر هي من نوع نص (<span class="ltr-tok">String: "100"</span>)، وعمليات المقارنة في MongoDB تشترط تطابق نوع البيانات (<span class="ltr-tok">Strict Type Matching</span>).
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س7: اكتب أمراً برمجياً لإدخال النص التالي كقيمة لحقل <span class="ltr-tok">quote</span> داخل مستند JSON قياسي دون حدوث خطأ في علامات التنصيص: <span class="ltr-tok">He said "Welcome to NoSQL"</span></div>
+      <div class="a-panel">
+        <strong>الإجابة (باستخدام رمز الهروب <span class="ltr-tok">"</span> قبل علامات التنصيص الداخلية):</strong>
+        <pre class="code-box">{
+  "quote": "He said "Welcome to NoSQL""
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LECTURE 3 CONTENT                                                     -->
+  <!-- ===================================================================== -->
+  <section class="lecture-section" id="lecture-3">
+    <div class="lecture-divider-banner">📙 المحاضرة الثالثة (Lecture 3): تصدير واستيراد البيانات، وبدء البرمجة في VS Code Playgrounds</div>
+
+    <h2 class="sec-heading">أولاً: تشريح سطر أوامر الإضافة والتعديل في MongoDB Playground</h2>
+
+    <p style="margin-bottom: 12px;">
+      عند الانتقال من الواجهات الرسومية (<span class="ltr-tok">Atlas / Compass</span>) إلى كتابة الأوامر في محرر <span class="ltr-tok">VS Code Playground</span>، يتكون سطر التعديل القياسي من خمسة أجزاء رئيسية متتابعة من اليسار إلى اليمين:
+    </p>
+
+    <div class="anatomy-strip"><span style="color:#38bdf8;">db</span>.<span style="color:#fbbf24;">sales</span>.<span style="color:#34d399;">updateMany</span>( <span style="color:#f472b6;">{}</span>, <span style="color:#c084fc;">{ "$set": { "start_date": new Date() } }</span> );</div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">المكون في السطر</th>
+          <th style="width: 22%;">المصطلح التقني</th>
+          <th>التعريف والدور الوظيفي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-ltr">db</td>
+          <td>Database Reference</td>
+          <td>متغير محجوز يُعرفه النظام تلقائياً ليشير إلى قاعدة البيانات النشطة التي تم اختيارها مسبقاً عبر أمر <span class="ltr-tok">use('company')</span>.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">sales</td>
+          <td>Collection Name</td>
+          <td>اسم المجموعة (الجدول) المستهدفة داخل قاعدة البيانات النشطة لتنفيذ العملية عليها.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">updateMany( param1, param2 )</td>
+          <td>Method / Function</td>
+          <td>الدالة البرمجية التي تستقبل معاملين (<span class="ltr-tok">2 Parameters</span>) وتُترجم عبر إضافة <span class="ltr-tok">MongoDB Extension</span> إلى صيغة قياسية تُرسل للخادم.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">{}</td>
+          <td>Filter Parameter (المعامل الأول)</td>
+          <td>مستند الفلتر الذي يحدد السجلات المطابقة للشرط. تركه فارغاً <span class="ltr-tok">{}</span> يعني مطابقة <strong>جميع المستندات</strong> في المجموعة.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">{ "$set": { ... } }</td>
+          <td>Update Action (المعامل الثاني)</td>
+          <td>مستند يحدد نوع التعديل المطلوب باستخدام معاملات خاصة مثل <span class="ltr-tok">$set</span> (إضافة/تعديل حقل) أو <span class="ltr-tok">$unset</span> (حذف حقل بقيمته).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec-heading">ثانياً: شرح خطوات وأوامر المحاضرة الثالثة بالترتيب مع الأمثلة والمخرجات</h2>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">1. تصدير واستيراد البيانات في <span class="ltr-tok">MongoDB Compass (Export &amp; Import)</span></div>
+        <span class="topic-tag">الخطوة الأولى (GUI)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> تتيح واجهة <span class="ltr-tok">MongoDB Compass</span> تصدير بيانات مجموعة كاملة أو نتائج فلتر محدد إلى ملف خارجي بصيغة <span class="ltr-tok">JSON</span> (التي تحافظ على كافة أنواع البيانات الدقيقة مثل <span class="ltr-tok">Date</span> و <span class="ltr-tok">Int32</span>) أو صيغة <span class="ltr-tok">CSV</span> (للتعامل مع برامج الجداول مثل <span class="ltr-tok">Excel</span>)، وكذلك استيراد الملفات (<span class="ltr-tok">Import File</span>) مع خيار إيقاف الاستيراد أو الاستمرار عند حدوث أخطاء (<span class="ltr-tok">Stop on errors</span>).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: تصدير بيانات الموظفين إلى ملف JSON (Export Collection)</div>
+          <pre class="code-box">// من داخل MongoDB Compass:
+1. Select Collection: company.employee
+2. Export Data -&gt; Export Full Collection (40 documents)
+3. Select Format: JSON -&gt; Save as "employee.json"</pre>
+          <div class="out-title">المخرج داخل ملف employee.json (Output):</div>
+          <pre class="out-box">[
+  {
+    "_id": { "$oid": "673a..." },
+    "fname": "John",
+    "bdate": { "$date": "1965-01-09T00:00:00.000Z" }
+  }
+]</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: استيراد ملف JSON إلى مجموعة فارغة (Import File)</div>
+          <pre class="code-box">// لاستعادة البيانات أو نقلها لمجموعة جديدة دون تكرار _id:
+1. Open Empty Collection -&gt; Add Data -&gt; Import File
+2. Select "employee.json" (Input File Type: JSON)
+3. Uncheck "Stop on errors" (to skip duplicate keys if any) -&gt; Import</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">Import completed: 40 documents imported successfully (0 errors).</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">2. تهيئة بيئة البرمجة وأمر اختيار قاعدة البيانات (<span class="ltr-tok">use</span>)</div>
+        <span class="topic-tag">الأمر الأول</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> داخل محرر <span class="ltr-tok">VS Code</span> نفتح مساحة عمل تفاعلية (<span class="ltr-tok">Create New Playground</span>) تعمل كطرفية (<span class="ltr-tok">Terminal</span>) لاختبار الأوامر وتشغيل سكريبت إنشاء قاعدة البيانات (<span class="ltr-tok">company_db.txt</span>). يُستخدم أمر <span class="ltr-tok">use('db_name');</span> لتوجيه المتغير <span class="ltr-tok">db</span> نحو قاعدة البيانات المحددة.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: تحديد قاعدة بيانات الشركة قبل تنفيذ الأوامر</div>
+          <pre class="code-box">use('company');</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">switched to db company</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: حذف قاعدة البيانات لإعادة بنائها من السكريبت (Drop Database)</div>
+          <pre class="code-box">// من القائمة الجانبية في VS Code:
+Right-click on 'company' -&gt; Drop Database -&gt; Type "company" -&gt; Enter
+// أو برمجياً داخل Playground:
+use('company');
+db.dropDatabase();</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{ "ok": 1, "dropped": "company" }</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">3. أمر إضافة مستند واحد (<span class="ltr-tok">db.collection.insertOne()</span>)</div>
+        <span class="topic-tag">الأمر الثاني</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> يأخذ معاملاً واحداً (<span class="ltr-tok">1 Parameter</span>) عبارة عن مستند <span class="ltr-tok">JSON</span> واحد لإضافته إلى المجموعة. إذا كانت المجموعة غير موجودة، يقوم بإنشائها تلقائياً. إذا لم تحدد حقل <span class="ltr-tok">_id</span> (بحروف صغيرة تماماً)، يقوم النظام بتوليد معرف فريد <span class="ltr-tok">ObjectId</span> تلقائياً.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إضافة مستند لمجموعة غير موجودة مسبقاً (توليد _id تلقائي)</div>
+          <pre class="code-box">db.people.insertOne({
+  "ssn": 1,
+  "name": "Ali",
+  "age": 20
+});</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": ObjectId("673b2c1a9f8e7d6c5b4a3210")
+}</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: إضافة مستند مع تحديد حقل _id يدوياً (يجب ألا يتكرر)</div>
+          <pre class="code-box">db.people.insertOne({
+  "_id": 1,
+  "ssn": 2,
+  "name": "Mona",
+  "age": 25
+});</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": 1
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">4. أمر إنشاء مجموعة فارغة (<span class="ltr-tok">db.createCollection()</span>)</div>
+        <span class="topic-tag">الأمر الثالث</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> يُستخدم لإنشاء مجموعة (<span class="ltr-tok">Collection</span>) جديدة فارغة تماماً (عدد مستنداتها <span class="ltr-tok">0 Documents</span>) داخل قاعدة البيانات النشطة دون الحاجة لإدخال أي بيانات فيها أثناء الإنشاء.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إنشاء مجموعة فارغة باسم people2</div>
+          <pre class="code-box">db.createCollection("people2");</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{ "ok": 1 }</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: إنشاء مجموعة فارغة لتخزين سجلات التدقيق (audit_logs)</div>
+          <pre class="code-box">db.createCollection("audit_logs");</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{ "ok": 1 }</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">5. أمر إضافة عدة مستندات دفعة واحدة (<span class="ltr-tok">db.collection.insertMany()</span>)</div>
+        <span class="topic-tag">الأمر الرابع</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> يأخذ معاملاً واحداً (<span class="ltr-tok">1 Parameter</span>) وهو عبارة عن مصفوفة (<span class="ltr-tok">Array / List [...]</span>) تحتوي على عدة مستندات لإدخالها في عملية واحدة، مع دعم دالة <span class="ltr-tok">new Date()</span> لتسجيل التواريخ المحددة أو التاريخ الحالي (<span class="ltr-tok">Current Date</span>).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إدخال عدة مبيعات مع تحديد تواريخ مخصصة بدالة new Date()</div>
+          <pre class="code-box">db.sales.insertMany([
+  {
+    "_id": 21,
+    "item": "Monitor",
+    "price": 300,
+    "date": new Date("2026-03-01T10:00:00Z")
+  },
+  {
+    "_id": 22,
+    "item": "Keyboard",
+    "price": 50,
+    "date": new Date("2026-03-02T12:30:00Z")
+  }
+]);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedIds": {
+    "0": 21,
+    "1": 22
+  }
+}</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: إدخال مستندات بالتاريخ والوقت الحالي للنظام (Current Date)</div>
+          <pre class="code-box">db.sales.insertMany([
+  {
+    "_id": 23,
+    "item": "USB Cable",
+    "price": 10,
+    "date": new Date()
+  },
+  {
+    "_id": 24,
+    "item": "Headset",
+    "price": 80,
+    "date": new Date()
+  }
+]);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedIds": {
+    "0": 23,
+    "1": 24
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">6. أمر التعديل المتعدد (<span class="ltr-tok">db.collection.updateMany()</span>) ومعاملا <span class="ltr-tok">$set</span> و <span class="ltr-tok">$unset</span></div>
+        <span class="topic-tag">الأمر الخامس</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> يأخذ معاملين (<span class="ltr-tok">2 Parameters</span>): الأول هو <strong>الفلتر (<span class="ltr-tok">Filter</span>)</strong> لتحديد المستندات المستهدفة، والثاني هو <strong>عملية التعديل</strong> وتغطي الحالات الثلاث للتعديل:
+        <br>• <strong><span class="ltr-tok">$set</span>:</strong> إذا كان الحقل موجوداً يقوم بتعديل قيمته، وإذا كان غير موجود يقوم بإنشائه وإضافة القيمة له.
+        <br>• <strong><span class="ltr-tok">$unset</span>:</strong> يقوم بحذف الحقل بالكامل (المفتاح والقيمة معاً) من المستندات المطابقة.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إضافة/تعديل حقل start_date لجميع المستندات باستخدام $set</div>
+          <pre class="code-box">// الفلتر {} فارغ ليطابق كل الـ 32 مستنداً في sales
+db.sales.updateMany(
+  {},
+  { "$set": { "start_date": new Date() } }
+);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": null,
+  "matchedCount": 32,
+  "modifiedCount": 32,
+  "upsertedCount": 0
+}</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: حذف حقل start_date بالكامل من جميع المستندات باستخدام $unset</div>
+          <pre class="code-box">// القيمة "" بجانب اسم الحقل شكلية لأن JSON يتطلب Key:Value
+db.sales.updateMany(
+  {},
+  { "$unset": { "start_date": "" } }
+);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": null,
+  "matchedCount": 32,
+  "modifiedCount": 32,
+  "upsertedCount": 0
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="expert-panel">
+      <div class="expert-head">💡 نصائح الخبير للامتحان والتطبيق العملي (أهم نقاط المحاضرة الثالثة)</div>
+      <ul class="expert-items">
+        <li><strong>انتبه للتحديد بالماوس (<span class="ltr-tok">Selection</span>) قبل الضغط على <span class="ltr-tok">Run</span> في <span class="ltr-tok">VS Code</span>:</strong> إذا قمت بتظليل كلمة أو جزء من سطر بالماوس ثم ضغطت على زر التشغيل <span class="ltr-tok">Run</span>، سيحاول المحرر تنفيذ الجزء المظلل فقط ويعطيك رسالة خطأ (<span class="ltr-tok">Syntax Error</span>). تأكد من إلغاء أي تظليل قبل التشغيل.</li>
+        <li><strong>حساسية حالة الأحرف في <span class="ltr-tok">_id</span>:</strong> المعرف الأساسي التلقائي في <span class="ltr-tok">MongoDB</span> هو <span class="ltr-tok">_id</span> بحروف صغيرة بالكامل. إذا كتبته <span class="ltr-tok">_iD</span> أو <span class="ltr-tok">_ID</span>، فلن يتعرف عليه النظام كمعرف أساسي بل سيعتبره حقلاً عادياً إضافياً ويولد حقل <span class="ltr-tok">_id</span> آخر تلقائياً!</li>
+        <li><strong>الفرق بين <span class="ltr-tok">new Date("...")</span> و <span class="ltr-tok">new Date()</span>:</strong> تمرير نص تاريخ داخل الأقواس يُنشئ كائن تاريخ بتوقيت محدد (<span class="ltr-tok">ISO Date</span>) يدعم المقارنات الزمنية والمنطقة الزمنية (<span class="ltr-tok">Time Zone</span>)، بينما ترك الأقواس فارغة <span class="ltr-tok">new Date()</span> يجلب التاريخ والوقت الحالي لحظة التنفيذ.</li>
+        <li><strong>عدم وجود التراجع التلقائي (<span class="ltr-tok">No Rollback</span>):</strong> بمجرد تنفيذ أمر <span class="ltr-tok">updateMany</span> أو <span class="ltr-tok">deleteMany</span> في <span class="ltr-tok">MongoDB</span>، يتم تطبيق التعديل فوراً على البيانات ولا يوجد أمر <span class="ltr-tok">ROLLBACK</span> تقليدي للتراجع عنه، لذا اختبر الفلتر جيداً قبل التنفيذ.</li>
+        <li><strong>لماذا نكتب قيمة فارغة <span class="ltr-tok">""</span> مع <span class="ltr-tok">$unset</span>؟</strong> لأن صيغة <span class="ltr-tok">JSON</span> تفرض وجود زوج من المفتاح والقيمة (<span class="ltr-tok">Key: Value</span>)، ولكن <span class="ltr-tok">MongoDB</span> يتجاهل القيمة المكتوبة ويعتمد على اسم المفتاح فقط لحذف الحقل وقيمته من المستند.</li>
+      </ul>
+    </div>
+
+    <h2 class="sec-heading">ثالثاً: بنك الأسئلة التدريبية الشاملة على المحاضرة الثالثة بالإجابات</h2>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الأول: ما الفرق بين تصدير البيانات بصيغة <span class="ltr-tok">JSON</span> وتصديرها بصيغة <span class="ltr-tok">CSV</span> من برنامج <span class="ltr-tok">MongoDB Compass</span>؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> التصدير بصيغة <span class="ltr-tok">JSON</span> يحافظ على البنية الهرمية للمستندات (<span class="ltr-tok">Arrays &amp; Nested Objects</span>) ويحفظ أنواع البيانات الدقيقة مثل <span class="ltr-tok">Date</span> و <span class="ltr-tok">ObjectId</span> و <span class="ltr-tok">Int32</span>. أما التصدير بصيغة <span class="ltr-tok">CSV</span> فيقوم بتسطيح البيانات في شكل جدول صفوف وأعمدة (<span class="ltr-tok">Excel</span>) مما يفقدها كثيراً من تفاصيل أنواع البيانات والهياكل المتداخلة.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الثاني: ماذا يحدث إذا قمت بتنفيذ الأمر <span class="ltr-tok">db.customers.insertOne({ "name": "Omar" });</span> وكانت مجموعة <span class="ltr-tok">customers</span> غير موجودة مسبقاً في قاعدة البيانات؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> يقوم النظام تلقائياً بإنشاء المجموعة الجديدة <span class="ltr-tok">customers</span>، ثم يضيف المستند بداخلها، ويقوم بتوليد حقل <span class="ltr-tok">_id</span> فريد من نوع <span class="ltr-tok">ObjectId</span> تلقائياً للمستند.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الثالث: قارن بين عمل معامل <span class="ltr-tok">$set</span> ومعامل <span class="ltr-tok">$unset</span> داخل أمر <span class="ltr-tok">updateMany()</span>، مع توضيح ماذا يحدث عند استخدام <span class="ltr-tok">$set</span> مع حقل غير موجود في بعض المستندات وموجود في مستندات أخرى.</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <br>• <strong><span class="ltr-tok">$set</span>:</strong> يقوم بتعديل قيمة الحقل في المستندات التي تحتوي عليه مسبقاً، ويقوم بإنشاء الحقل وإضافة القيمة الجديدة له في المستندات التي لا تحتوي عليه.
+        <br>• <strong><span class="ltr-tok">$unset</span>:</strong> يقوم بحذف الحقل بالكامل (المفتاح والقيمة) من جميع المستندات التي تطابق الفلتر.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الرابع: اكتب أمراً برمجياً يقوم بإدخال موظفين اثنين دفعة واحدة في مجموعة <span class="ltr-tok">staff</span> مع تسجيل تاريخ تعيينهما بالتاريخ الحالي للنظام، ثم اكتب المخرج (<span class="ltr-tok">Output</span>) المتوقع.</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <pre class="code-box">db.staff.insertMany([
+  { "_id": 501, "name": "Khaled", "hire_date": new Date() },
+  { "_id": 502, "name": "Nour", "hire_date": new Date() }
+]);</pre>
+        <strong>المخرج المتوقع:</strong>
+        <pre class="out-box">{
+  "acknowledged": true,
+  "insertedIds": {
+    "0": 501,
+    "1": 502
+  }
+}</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال الخامس: طالب نفذ الأمر التالي لإضافة مستند بمعرف رقم 10، فوجد أن النظام أنشأ حقل <span class="ltr-tok">_id</span> آخر عشوائياً بجانبه! ما السبب؟
+        <pre class="code-box">db.people.insertOne({ "_ID": 10, "name": "Tarek" });</pre>
+      </div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> لأن أسماء الحقول في <span class="ltr-tok">MongoDB</span> حساسة لحالة الأحرف (<span class="ltr-tok">Case-Sensitive</span>)، والمعرف الأساسي المحجوز هو <span class="ltr-tok">_id</span> بحروف صغيرة. كتابته <span class="ltr-tok">_ID</span> جعل النظام يعتبره حقلاً عادياً إضافياً وقام بتوليد حقل <span class="ltr-tok">_id</span> جديد تلقائياً.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">السؤال السادس: اكتب أمراً يقوم بحذف حقل <span class="ltr-tok">temp_notes</span> من جميع المستندات الموجودة في مجموعة <span class="ltr-tok">projects</span>، واذكر المخرج بافتراض وجود 15 مستنداً في المجموعة.</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <pre class="code-box">db.projects.updateMany(
+  {},
+  { "$unset": { "temp_notes": "" } }
+);</pre>
+        <strong>المخرج المتوقع:</strong>
+        <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": null,
+  "matchedCount": 15,
+  "modifiedCount": 15,
+  "upsertedCount": 0
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LECTURE 4 CONTENT                                                     -->
+  <!-- ===================================================================== -->
+  <section class="lecture-section" id="lecture-4">
+    <div class="lecture-divider-banner">📕 المحاضرة الرابعة (Lecture 4): أوامر قواعد بيانات MongoDB (إضافة، تعديل، وفهرسة البيانات)</div>
+
+    <h2 class="sec-heading">أولاً: تشريح وتوضيح مكونات السطر البرمجي</h2>
+
+    <p style="margin-bottom: 12px;">
+      يُقرأ أمر <span class="ltr-tok">MongoDB</span> من <strong>اليسار إلى اليمين</strong> تماماً كاللغة الإنجليزية؛ حيث نبدأ بتحديد قاعدة البيانات، ثم اسم المجموعة، ثم الدالة، ثم شروط الفلترة والتعديل:
+    </p>
+
+    <div class="anatomy-strip"><span style="color:#fbbf24;">db</span>.<span style="color:#38bdf8;">employee</span>.<span style="color:#34d399;">updateMany</span>( <span style="color:#fb7185;">{ "salary": { "$lt": 3000 } }</span>, <span style="color:#c084fc;">{ "$set": { "bonus": 500 } }</span> );</div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 7%;">#</th>
+          <th style="width: 26%;">المكون في السطر</th>
+          <th style="width: 22%;">المصطلح التقني</th>
+          <th>التعريف الدقيق والدور الوظيفي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-ltr">1</td>
+          <td class="td-ltr">db</td>
+          <td class="td-ltr">Database</td>
+          <td>متغير محجوز يشير إلى <strong>قاعدة البيانات</strong> النشطة حالياً (التي تم تحديدها بأمر <span class="ltr-tok">use</span>). تقابل الـ Database في SQL.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">2</td>
+          <td class="td-ltr">employee</td>
+          <td class="td-ltr">Collection</td>
+          <td><strong>المجموعة:</strong> الحاوية التي تجمع المستندات المتشابهة بداخل قاعدة البيانات (تقابل مفهوم <strong>الجدول Table</strong> في SQL).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">3</td>
+          <td class="td-ltr">updateMany()</td>
+          <td class="td-ltr">Method / Function</td>
+          <td><strong>الدالة / الأمر البرمجي:</strong> الوظيفة التي نطلبها من MongoDB لتنفيذها على المجموعة (مثل الإدخال أو التعديل أو الفهرسة).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">4</td>
+          <td class="td-ltr">{ "salary": { "$lt": 3000 } }</td>
+          <td class="td-ltr">Filter (Query Criteria)</td>
+          <td><strong>الفلتر (شرط البحث):</strong> المعامل الأول داخل دوال التعديل والبحث؛ يحدد <strong>أي المستندات</strong> سيُطبق عليها الأمر. إذا تُرك فارغاً <span class="ltr-tok">{}</span> يشمل الكل.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">5</td>
+          <td class="td-ltr">{ "$set": { "bonus": 500 } }</td>
+          <td class="td-ltr">Document (JSON/BSON)</td>
+          <td><strong>المستند:</strong> وحدة تخزين البيانات الأساسية (تقابل <strong>الصف Row</strong> في SQL). يُكتب بصيغة JSON على هيئة أزواج مفتاح وقيمة <span class="ltr-tok">"Key": Value</span>.</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">6</td>
+          <td class="td-ltr">$lt , $set</td>
+          <td class="td-ltr">Operators</td>
+          <td><strong>المعاملات الخاصة:</strong> كلمات محجوزة تبدأ بعلامة <span class="ltr-tok">$</span> تؤدي عمليات مقارنة منطقية (مثل <span class="ltr-tok">$lt</span> أصغر من) أو عمليات تعديل (مثل <span class="ltr-tok">$set</span>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec-heading">ثانياً: شرح أوامر المحاضرة بالترتيب مع الأمثلة والمخرجات</h2>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">1. أمر اختيار قاعدة البيانات: <span class="ltr-tok">use('database_name');</span></div>
+        <span class="topic-tag">إدارة القواعد</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> تحديد قاعدة البيانات النشطة التي ستُنفذ عليها الأوامر التالية. إذا لم تكن موجودة مسبقاً، يجهزها النظام للإنشاء الفعلي بمجرد إضافة أول مجموعة أو مستند بداخلها.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: اختيار قاعدة بيانات الشركة</div>
+          <pre class="code-box">use('company');</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">switched to db company</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: اختيار قاعدة بيانات الجامعة</div>
+          <pre class="code-box">use('university_db');</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">switched to db university_db</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">2. أمر إضافة مستند واحد: <span class="ltr-tok">db.collection.insertOne();</span></div>
+        <span class="topic-tag">عمليات الإدخال (Create)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> إضافة مستند (<span class="ltr-tok">Document</span>) واحد فقط إلى المجموعة. إذا لم تكن المجموعة موجودة، يُنشئها الأمر تلقائياً ويضيف المستند بداخلها مع توليد حقل <span class="ltr-tok">_id</span> فريد تلقائياً ما لم تقم بتحديده يدوياً.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إضافة مستند مع توليد <span class="ltr-tok">_id</span> تلقائياً</div>
+          <pre class="code-box">db.people.insertOne({
+  "ssn": 1,
+  "name": "Ali",
+  "age": 30
+});</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": ObjectId("673a1b2c3d4e5f6a7b8c9d0e")
+}</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: إضافة مستند مع تحديد <span class="ltr-tok">_id</span> يدوياً</div>
+          <pre class="code-box">db.people.insertOne({
+  "_id": 100,
+  "ssn": 2,
+  "name": "Sara",
+  "age": 28
+});</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": 100
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">3. أمر إنشاء مجموعة فارغة: <span class="ltr-tok">db.createCollection();</span></div>
+        <span class="topic-tag">إدارة المجموعات</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> إنشاء مجموعة (<span class="ltr-tok">Collection</span>) جديدة فارغة داخل قاعدة البيانات دون الحاجة لإدخال أي مستندات بداخلها في نفس اللحظة.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إنشاء مجموعة باسم <span class="ltr-tok">people2</span></div>
+          <pre class="code-box">db.createCollection("people2");</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{ "ok": 1 }</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: إنشاء مجموعة لتخزين الفواتير</div>
+          <pre class="code-box">db.createCollection("invoices");</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{ "ok": 1 }</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">4. أمر إضافة عدة مستندات دفعة واحدة: <span class="ltr-tok">db.collection.insertMany([]);</span></div>
+        <span class="topic-tag">عمليات الإدخال المتعدد</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> إدخال مصفوفة (<span class="ltr-tok">Array [ ... ]</span>) تحتوي على عدة مستندات في عملية واحدة، مع إمكانية استخدام دالة <span class="ltr-tok">new Date()</span> لتسجيل التواريخ بصيغة ISO القياسية.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إضافة مبيعات مع تواريخ محددة</div>
+          <pre class="code-box">db.sales.insertMany([
+  {
+    "_id": 101,
+    "item": "Laptop",
+    "price": 1500,
+    "date": new Date("2026-01-15")
+  },
+  {
+    "_id": 102,
+    "item": "Mouse",
+    "price": 25,
+    "date": new Date("2026-01-16")
+  }
+]);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedIds": { "0": 101, "1": 102 }
+}</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: إضافة قسمين جديدين دفعة واحدة</div>
+          <pre class="code-box">db.department.insertMany([
+  { "dnumber": 10, "dname": "IT" },
+  { "dnumber": 20, "dname": "HR" }
+]);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedIds": {
+    "0": ObjectId("673a1f993d4e5f6a7b8c9d11"),
+    "1": ObjectId("673a1f993d4e5f6a7b8c9d12")
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">5. أمر التعديل المتعدد: <span class="ltr-tok">db.collection.updateMany(filter, update);</span></div>
+        <span class="topic-tag">عمليات التعديل (Update)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> تعديل جميع المستندات التي تطابق شرط الفلتر، ويعتمد على نوعين من المعاملات:
+      </div>
+      <div class="rule-callout">
+        • <span class="ltr-tok">$set</span>: لتعديل قيمة حقل موجود مسبقاً، أو <strong>إضافة حقل جديد</strong> بقيمته إذا لم يكن موجوداً في المستند.<br>
+        • <span class="ltr-tok">$unset</span>: لحذف حقل بالكامل (الاسم والقيمة) من المستندات المطابقة للشرط.<br>
+        • <strong>عوامل الفلترة (<span class="ltr-tok">Filter Operators</span>):</strong> <span class="ltr-tok">$gt</span> (أكبر من)، <span class="ltr-tok">$gte</span> (أكبر من أو يساوي)، <span class="ltr-tok">$lte</span> (أقل من أو يساوي)، <span class="ltr-tok">$ne</span> (لا يساوي)، <span class="ltr-tok">$and</span>، <span class="ltr-tok">$or</span>، <span class="ltr-tok">$exists</span> (التحقق من وجود الحقل).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إضافة حقل <span class="ltr-tok">start_date</span> لكل المستندات (<span class="ltr-tok">{}</span>)</div>
+          <pre class="code-box">db.sales.updateMany(
+  {}, 
+  { "$set": { "start_date": new Date() } }
+);</pre>
+          <div class="out-title">المخرج (Output - بافتراض وجود 24 مستنداً):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": null,
+  "matchedCount": 24,
+  "modifiedCount": 24,
+  "upsertedCount": 0
+}</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: حذف حقل <span class="ltr-tok">join_date</span> للنطاق 14 إلى 16</div>
+          <pre class="code-box">db.sales.updateMany(
+  { "_id": { "$gte": 14, "$lte": 16 } }, 
+  { "$unset": { "join_date": "" } }
+);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": null,
+  "matchedCount": 3,
+  "modifiedCount": 3,
+  "upsertedCount": 0
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">6. أمر إنشاء الفهارس: <span class="ltr-tok">db.collection.createIndex(keys, options);</span></div>
+        <span class="topic-tag">الفهرسة والأداء (Indexing)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> إنشاء فهرس لتسريع عمليات البحث وتجنب الفحص التسلسلي البطيء (<span class="ltr-tok">Sequential Search</span>). الرقم <span class="ltr-tok">1</span> يعني ترتيباً تصاعدياً، و<span class="ltr-tok">-1</span> ترتيباً تنازلياً. ويمكن تمرير خيارات مثل <span class="ltr-tok">"unique": true</span> لمنع التكرار و<span class="ltr-tok">"name"</span> لتسمية الفهرس.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: فهرس تصاعدي بسيط (يُسمى تلقائياً <span class="ltr-tok">ssn_1</span>)</div>
+          <pre class="code-box">db.employee.createIndex({ "ssn": 1 });</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">ssn_1</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: فهرس مركب وفريد باسم مخصص</div>
+          <pre class="code-box">db.project.createIndex(
+  { "pnumber": 1, "pname": -1 }, 
+  { "name": "pno_name", "unique": true }
+);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">pno_name</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">7. أمر عرض الفهارس الموجودة: <span class="ltr-tok">db.collection.getIndexes();</span></div>
+        <span class="topic-tag">استعراض الفهارس</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> إرجاع مصفوفة تحتوي على تفاصيل جميع الفهارس النشطة على المجموعة (بما فيها الفهرس الافتراضي التلقائي <span class="ltr-tok">_id_</span>).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: عرض فهارس مجموعة المشاريع</div>
+          <pre class="code-box">db.project.getIndexes();</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "v": 2, "key": { "_id": 1 }, "name": "_id_" },
+  { "v": 2, "key": { "pnumber": 1, "pname": -1 }, "name": "pno_name", "unique": true }
+]</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: عرض فهارس مجموعة الموظفين</div>
+          <pre class="code-box">db.employee.getIndexes();</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "v": 2, "key": { "_id": 1 }, "name": "_id_" },
+  { "v": 2, "key": { "ssn": 1 }, "name": "ssn_1" }
+]</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">8. أمر حذف الفهرس: <span class="ltr-tok">db.collection.dropIndex("index_name");</span></div>
+        <span class="topic-tag">حذف الفهارس</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> حذف فهرس محدد عن طريق تمرير اسمه، مما يلغي القيود المرتبطة به فوراً (مثل السماح بتكرار القيم مجدداً إذا كان الفهرس <span class="ltr-tok">unique</span>).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: حذف الفهرس التلقائي <span class="ltr-tok">dnumber_1</span></div>
+          <pre class="code-box">db.department.dropIndex("dnumber_1");</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{ "nIndexesWas": 2, "ok": 1 }</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: حذف الفهرس المخصص <span class="ltr-tok">pno_name</span></div>
+          <pre class="code-box">db.project.dropIndex("pno_name");</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{ "nIndexesWas": 2, "ok": 1 }</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="expert-panel">
+      <div class="expert-head">💡 نصائح الخبير للمذاكرة وتجنب فخاخ الامتحان</div>
+      <ul class="expert-items">
+        <li><strong>الالتزام بمعيار JSON الصارم (<span class="ltr-tok">Double Quotes</span>):</strong> في الامتحان أو عند الربط مع لغات البرمجة، <strong>يجب</strong> وضع علامات تنصيص مزدوجة <span class="ltr-tok">" "</span> حول أسماء الحقول وحول المعاملات التي تبدأ بـ <span class="ltr-tok">$</span> مثل <span class="ltr-tok">"$set"</span> و<span class="ltr-tok">"$gte"</span>.</li>
+        <li><strong>فخ إنشاء فهرس فريد (<span class="ltr-tok">unique: true</span>):</strong> إنشاء فهرس عادي لا يمنع التكرار! لمنع التكرار يجب إضافة <span class="ltr-tok">{ "unique": true }</span>. <strong>انتبه:</strong> إذا كانت المجموعة تحتوي مسبقاً على قيم مكررة، سيفشل أمر <span class="ltr-tok">createIndex</span> ويعطي خطأ <span class="ltr-tok">E11000 duplicate key</span>.</li>
+        <li><strong>الفارق بين <span class="ltr-tok">matchedCount</span> و <span class="ltr-tok">modifiedCount</span>:</strong> الأول يمثل عدد المستندات التي انطبق عليها شرط الفلتر، بينما الثاني يمثل عدد المستندات التي تغيرت بياناتها فعلياً. قد يكون <span class="ltr-tok">matchedCount: 5</span> و <span class="ltr-tok">modifiedCount: 0</span> إذا كانت القيمة الجديدة مطابقة للقديمة!</li>
+        <li><strong>الفلتر الفارغ <span class="ltr-tok">{}</span> في <span class="ltr-tok">updateMany</span>:</strong> ترك المعامل الأول فارغاً <span class="ltr-tok">{}</span> يعني مطابقة <strong>جميع المستندات</strong> الموجودة في المجموعة دون استثناء وتطبيق التعديل عليها كلها.</li>
+      </ul>
+    </div>
+
+    <h2 class="sec-heading">ثالثاً: بنك الأسئلة التدريبية بالإجابات النموذجية والمخرجات</h2>
+
+    <div class="qa-card">
+      <div class="q-head">س1: ما الفرق الجوهري بين استخدام <span class="ltr-tok">$set</span> و <span class="ltr-tok">$unset</span> داخل أمر <span class="ltr-tok">updateMany</span>؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> يُستخدم <span class="ltr-tok">$set</span> لتعديل قيمة حقل موجود مسبقاً أو <strong>إضافة حقل جديد</strong> وقيمته إذا لم يكن موجوداً في المستند. أما <span class="ltr-tok">$unset</span> فيُستخدم لحذف الحقل بالكامل (الاسم والقيمة) من المستندات المطابقة للشرط.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س2: ماذا سيكون المخرج (<span class="ltr-tok">Output</span>) إذا حاولنا تنفيذ أمر <span class="ltr-tok">insertOne</span> بإدخال قيمة مكررة في حقل عليه فهرس فريد (<span class="ltr-tok">unique: true</span>)؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> يرفض النظام عملية الإدخال ويُخرج رسالة خطأ تكرار المفتاح (<span class="ltr-tok">Duplicate Key Error</span>):
+        <pre class="err-box">MongoServerError: E11000 duplicate key error collection: company.department index: dnumber_1 dup key: { dnumber: 4 }</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س3: اكتب الأمر البرمجي الذي يغير حقل <span class="ltr-tok">status</span> إلى <span class="ltr-tok">"Inactive"</span> للموظفين الذين ليس لديهم حقل <span class="ltr-tok">email</span>، مع توضيح المخرج المتوقع إذا انطبق الشرط على 4 موظفين.</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <pre class="code-box">db.employee.updateMany(
+  { "email": { "$exists": false } },
+  { "$set": { "status": "Inactive" } }
+);</pre>
+        <pre class="out-box">{
+  "acknowledged": true,
+  "insertedId": null,
+  "matchedCount": 4,
+  "modifiedCount": 4,
+  "upsertedCount": 0
+}</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س4: حدد مكونات السطر التالي بالترتيب من اليسار إلى اليمين (<span class="ltr-tok">Database, Collection, Method, Filter, Document</span>):
+        <pre class="code-box">db.orders.insertOne({ "order_id": 505, "total": 250 });</pre>
+      </div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong><br>
+        <strong>1. Database:</strong> <span class="ltr-tok">db</span> (قاعدة البيانات النشطة)<br>
+        <strong>2. Collection:</strong> <span class="ltr-tok">orders</span> (اسم المجموعة)<br>
+        <strong>3. Method:</strong> <span class="ltr-tok">insertOne()</span> (دالة الإضافة)<br>
+        <strong>4. Filter:</strong> <span class="ltr-tok">None</span> (لا يوجد فلتر في أوامر الإضافة)<br>
+        <strong>5. Document:</strong> <span class="ltr-tok">{ "order_id": 505, "total": 250 }</span> (المستند المُضاف)
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س5: اكتب أمراً لإنشاء فهرس على مجموعة <span class="ltr-tok">students</span> لحقل <span class="ltr-tok">gpa</span> بترتيب تنازلي، وباسم مخصص <span class="ltr-tok">"gpa_desc_idx"</span>، واذكر المخرج الناتج.</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <pre class="code-box">db.students.createIndex({ "gpa": -1 }, { "name": "gpa_desc_idx" });</pre>
+        <pre class="out-box">gpa_desc_idx</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س6: ما الفرق بين <span class="ltr-tok">matchedCount</span> و <span class="ltr-tok">modifiedCount</span> في مخرجات أمر <span class="ltr-tok">updateMany</span>؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> يمثل <span class="ltr-tok">matchedCount</span> إجمالي عدد المستندات التي انطبق عليها شرط الفلتر، بينما يمثل <span class="ltr-tok">modifiedCount</span> عدد المستندات التي تغيرت بياناتها فعلياً (فإذا كانت القيمة الجديدة مطابقة للقيمة المخزنة مسبقاً في بعض المستندات، فلن تُحتسب ضمن <span class="ltr-tok">modifiedCount</span>).
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LECTURE 5 CONTENT                                                     -->
+  <!-- ===================================================================== -->
+  <section class="lecture-section" id="lecture-5">
+    <div class="lecture-divider-banner">📓 المحاضرة الخامسة (Lecture 5): الاستعلام والتجميع في MongoDB (Deletion, Find, Projection &amp; Aggregation)</div>
+
+    <h2 class="sec-heading">أولاً: تشريح وتوضيح مكونات سطر الاستعلام والترتيب</h2>
+
+    <p style="margin-bottom: 12px;">
+      يُبنى سطر الاستعلام في <span class="ltr-tok">MongoDB</span> من <strong>اليسار إلى اليمين</strong> عبر ربط الدوال (<span class="ltr-tok">Method Chaining</span>)؛ بدءاً من قاعدة البيانات والمجموعة، مروراً بدالة البحث وشروط الفلترة والإسقاط، وانتهاءً بدوال الترتيب وتحديد عدد النتائج:
+    </p>
+
+    <div class="anatomy-strip"><span style="color:#fbbf24;">db</span>.<span style="color:#38bdf8;">employee</span>.<span style="color:#34d399;">find</span>( <span style="color:#fb7185;">{ "dno": 5 }</span>, <span style="color:#c084fc;">{ "fname": 1, "salary": 1, "_id": 0 }</span> ).<span style="color:#7dd3fc;">sort</span>({ "salary": -1 }).<span style="color:#fb923c;">limit</span>(3);</div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 7%;">#</th>
+          <th style="width: 26%;">المكون في السطر</th>
+          <th style="width: 22%;">المصطلح التقني</th>
+          <th>التعريف الدقيق والدور الوظيفي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-ltr">1</td>
+          <td class="td-ltr">db</td>
+          <td class="td-ltr">Database</td>
+          <td>كائن يشير إلى <strong>قاعدة البيانات النشطة</strong> حالياً (تقابل الـ Database في SQL).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">2</td>
+          <td class="td-ltr">employee</td>
+          <td class="td-ltr">Collection</td>
+          <td><strong>المجموعة</strong> التي تحتوي على مستندات الموظفين (تقابل <strong>الجدول Table</strong> في SQL).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">3</td>
+          <td class="td-ltr">find()</td>
+          <td class="td-ltr">Query Method</td>
+          <td><strong>دالة الاستعلام:</strong> تسترجع المستندات المطابقة للشرط (تقابل جملة <span class="ltr-tok">SELECT</span> في SQL) وتُعيد مؤشراً (<span class="ltr-tok">Cursor</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">4</td>
+          <td class="td-ltr">{ "dno": 5 }</td>
+          <td class="td-ltr">Filter (Selection)</td>
+          <td><strong>شرط البحث (الفلتر):</strong> المعامل الأول في <span class="ltr-tok">find</span>؛ يحدد الصفوف/المستندات المطلوبة (يقابل جملة <span class="ltr-tok">WHERE</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">5</td>
+          <td class="td-ltr">{ "fname": 1, "_id": 0 }</td>
+          <td class="td-ltr">Projection</td>
+          <td><strong>الإسقاط (تحديد الأعمدة):</strong> المعامل الثاني في <span class="ltr-tok">find</span>؛ يحدد الحقول التي ستظهر (<span class="ltr-tok">1</span>) أو تُخفى (<span class="ltr-tok">0</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">6</td>
+          <td class="td-ltr">.sort({ "salary": -1 })</td>
+          <td class="td-ltr">Cursor Sort</td>
+          <td><strong>دالة الترتيب:</strong> ترتب النتائج الناتجة تصاعدياً (<span class="ltr-tok">1</span>) أو تنازلياً (<span class="ltr-tok">-1</span>) (تقابل <span class="ltr-tok">ORDER BY</span>).</td>
+        </tr>
+        <tr>
+          <td class="td-ltr">7</td>
+          <td class="td-ltr">.limit(3)</td>
+          <td class="td-ltr">Cursor Limit</td>
+          <td><strong>دالة تحديد العدد:</strong> تُقيد عدد المستندات المُرجعة بالحد الأقصى المطلوب (تقابل <span class="ltr-tok">LIMIT</span> / <span class="ltr-tok">TOP</span>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec-heading">ثانياً: شرح أوامر المحاضرة الخامسة بالترتيب مع الأمثلة والمخرجات</h2>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">1. أوامر حذف المستندات: <span class="ltr-tok">deleteOne()</span> &amp; <span class="ltr-tok">deleteMany()</span></div>
+        <span class="topic-tag">عمليات الحذف (Delete)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> حذف مستند واحد (<span class="ltr-tok">deleteOne</span>: يحذف أول مستند يطابق الشرط فقط) أو حذف كافة المستندات المطابقة للشرط (<span class="ltr-tok">deleteMany</span>). إذا مُرر فلتر فارغ <span class="ltr-tok">{}</span> إلى <span class="ltr-tok">deleteMany({})</span> فإنه يحذف <strong>جميع مستندات المجموعة</strong> مع بقاء المجموعة والفهارس.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: حذف جميع الموظفين الذين يقل راتبهم عن 2000</div>
+          <pre class="code-box">db.employee.deleteMany({ "salary": { "$lt": 2000 } });</pre>
+          <div class="out-title">المخرج (Output - بافتراض تطابق 3 موظفين):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "deletedCount": 3
+}</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: حذف أول مستند يطابق رقم القسم 4 (<span class="ltr-tok">deleteOne</span>)</div>
+          <pre class="code-box">db.department.deleteOne({ "dnumber": 4 });</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">{
+  "acknowledged": true,
+  "deletedCount": 1
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">2. أوامر الاستعلام واسترجاع البيانات: <span class="ltr-tok">find()</span> &amp; <span class="ltr-tok">findOne()</span></div>
+        <span class="topic-tag">عمليات القراءة (Read / Query)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> استرجاع المستندات من المجموعة. دالة <span class="ltr-tok">find(filter)</span> تُعيد كافة المستندات المطابقة (أو الكل إذا كان الفلتر فارغاً <span class="ltr-tok">{}</span>)، بينما <span class="ltr-tok">findOne(filter)</span> تُعيد <strong>أول مستند واحد فقط</strong> يطابق الشرط (أو <span class="ltr-tok">null</span> إذا لم يوجد). <strong>تنبيه هام:</strong> البحث حساس لنوع البيانات (<span class="ltr-tok">8</span> رقم يختلف عن <span class="ltr-tok">"8"</span> نص).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: البحث عن كل الموظفين في القسم رقم <span class="ltr-tok">5</span> (نوع رقمي)</div>
+          <pre class="code-box">db.employee.find({ "dno": 5 });</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "_id": 101, "fname": "Ahmed", "dno": 5, "salary": 4500 },
+  { "_id": 104, "fname": "Mona", "dno": 5, "salary": 5200 }
+]</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: جلب أول موظف راتبه أكبر من أو يساوي 5000</div>
+          <pre class="code-box">db.employee.findOne({ "salary": { "$gte": 5000 } });</pre>
+          <div class="out-title">المخرج (Output - مستند واحد ككائن JSON):</div>
+          <pre class="out-box">{ "_id": 104, "fname": "Mona", "dno": 5, "salary": 5200 }</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">3. الإسقاط وتحديد الحقول: <span class="ltr-tok">find(filter, projection)</span></div>
+        <span class="topic-tag">تخصيص المخرجات (Projection)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> التحكم في الحقول التي تظهر في النتيجة عبر المعامل الثاني في <span class="ltr-tok">find</span>؛ باستخدام <span class="ltr-tok">1</span> للإظهار (<span class="ltr-tok">Inclusion</span>) أو <span class="ltr-tok">0</span> للإخفاء (<span class="ltr-tok">Exclusion</span>).
+      </div>
+      <div class="rule-callout">
+        <strong>القاعدة الذهبية للإسقاط:</strong> لا يجوز الخلط بين <span class="ltr-tok">1</span> و <span class="ltr-tok">0</span> في نفس جملة الـ Projection (إما أن تحدد ما سيظهر فقط بـ <span class="ltr-tok">1</span>، أو تحدد ما سيُخفى فقط بـ <span class="ltr-tok">0</span>)، <strong>الاستثناء الوحيد</strong> هو حقل <span class="ltr-tok">_id</span> الذي يظهر افتراضياً ويمكن إخفاؤه بـ <span class="ltr-tok">"_id": 0</span> مع حقول الإظهار <span class="ltr-tok">1</span>.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: إظهار الاسم والراتب فقط وإخفاء <span class="ltr-tok">_id</span> (<span class="ltr-tok">Inclusion</span>)</div>
+          <pre class="code-box">db.employee.find(
+  { "dno": 5 }, 
+  { "fname": 1, "salary": 1, "_id": 0 }
+);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "fname": "Ahmed", "salary": 4500 },
+  { "fname": "Mona", "salary": 5200 }
+]</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: إظهار كل الحقول ما عدا الراتب (<span class="ltr-tok">Exclusion</span>)</div>
+          <pre class="code-box">db.employee.find(
+  { "dno": 5 }, 
+  { "salary": 0 }
+);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "_id": 101, "fname": "Ahmed", "dno": 5 },
+  { "_id": 104, "fname": "Mona", "dno": 5 }
+]</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">4. دوال المؤشر للترتيب والعد وتحديد النتائج: <span class="ltr-tok">.sort()</span> , <span class="ltr-tok">.limit()</span> , <span class="ltr-tok">.count()</span></div>
+        <span class="topic-tag">معالجة المؤشر (Cursor Methods)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> تُربط هذه الدوال بعد <span class="ltr-tok">find()</span>؛ حيث تقوم <span class="ltr-tok">.sort()</span> بالترتيب (<span class="ltr-tok">1</span> تصاعدي، <span class="ltr-tok">-1</span> تنازلي، ويمكن الترتيب بأكثر من حقل)، وتقوم <span class="ltr-tok">.limit(n)</span> بأخذ أول <span class="ltr-tok">n</span> مستندات فقط، بينما تُرجع <span class="ltr-tok">.count()</span> (أو <span class="ltr-tok">countDocuments()</span>) العدد الإجمالي للمستندات المطابقة.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: جلب أعلى موظفَين راتباً (ترتيب تنازلي + تحديد 2)</div>
+          <pre class="code-box">db.employee.find({}, { "fname": 1, "salary": 1, "_id": 0 })
+  .sort({ "salary": -1 })
+  .limit(2);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "fname": "Mona", "salary": 5200 },
+  { "fname": "Ahmed", "salary": 4500 }
+]</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: حساب عدد الموظفين في القسم رقم 5</div>
+          <pre class="code-box">db.employee.find({ "dno": 5 }).count();</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">2</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">5. أنبوب التجميع والدوال الإحصائية: <span class="ltr-tok">aggregate([ { "$group": ... } ])</span></div>
+        <span class="topic-tag">التجميع (Aggregation - $group)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> تجميع المستندات في مجموعات (مثل <span class="ltr-tok">GROUP BY</span> في SQL) وحساب قيم إحصائية عليها باستخدام معاملات التراكم (<span class="ltr-tok">Accumulators</span>):
+      </div>
+      <div class="rule-callout">
+        • <strong>مفتاح التجميع <span class="ltr-tok">_id</span> داخل <span class="ltr-tok">$group</span>:</strong> إجباري! إذا وُضع <span class="ltr-tok">"_id": null</span> فإنه يجمع كل مستندات المجموعة في نتيجة واحدة؛ وإذا وُضع اسم حقل مسبوقاً بـ <span class="ltr-tok">$</span> مثل <span class="ltr-tok">"_id": "$dno"</span> فإنه يجمع البيانات لكل قسم على حدة.<br>
+        • <strong>معاملات الحساب:</strong> <span class="ltr-tok">$sum</span> (المجموع، و <span class="ltr-tok">{ "$sum": 1 }</span> لعدّ المستندات)، <span class="ltr-tok">$avg</span> (المتوسط)، <span class="ltr-tok">$max</span> (أكبر قيمة)، <span class="ltr-tok">$min</span> (أقل قيمة).
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: حساب متوسط وأعلى راتب على مستوى الشركة (<span class="ltr-tok">_id: null</span>)</div>
+          <pre class="code-box">db.employee.aggregate([
+  {
+    "$group": {
+      "_id": null,
+      "avg_sal": { "$avg": "$salary" },
+      "max_sal": { "$max": "$salary" }
+    }
+  }
+]);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "_id": null, "avg_sal": 4200, "max_sal": 6000 }
+]</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: حساب عدد الموظفين ومجموع الرواتب لكل قسم (<span class="ltr-tok">$dno</span>)</div>
+          <pre class="code-box">db.employee.aggregate([
+  {
+    "$group": {
+      "_id": "$dno",
+      "emp_count": { "$sum": 1 },
+      "total_sal": { "$sum": "$salary" }
+    }
+  }
+]);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "_id": 5, "emp_count": 2, "total_sal": 9700 },
+  { "_id": 4, "emp_count": 3, "total_sal": 11300 }
+]</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">6. ترتيب مراحل أنبوب المعالجة: <span class="ltr-tok">$match</span> + <span class="ltr-tok">$group</span> + <span class="ltr-tok">$sort</span></div>
+        <span class="topic-tag">مراحل الأنبوب (Pipeline Stages)</span>
+      </div>
+      <div class="desc-box">
+        <strong>الدور:</strong> تعمل مصفوفة <span class="ltr-tok">aggregate([ Stage1, Stage2, Stage3 ])</span> كخط إنتاج متتابع؛ مخرجات كل مرحلة تُصبح مدخلات للمرحلة التي تليها مباشرة:
+      </div>
+      <div class="rule-callout">
+        • <strong><span class="ltr-tok">$match</span> قبل <span class="ltr-tok">$group</span> (يشبه <span class="ltr-tok">WHERE</span>):</strong> يُصفي المستندات الأصلية قبل تجميعها باستخدام أسماء الحقول الأصلية (مثل <span class="ltr-tok">sex</span> أو <span class="ltr-tok">salary</span>).<br>
+        • <strong><span class="ltr-tok">$match</span> بعد <span class="ltr-tok">$group</span> (يشبه <span class="ltr-tok">HAVING</span>):</strong> يرى <strong>فقط</strong> الحقول التي أخرجتها مرحلة <span class="ltr-tok">$group</span> (أي <span class="ltr-tok">_id</span> والأسماء المستعارة الجديدة مثل <span class="ltr-tok">avg_sal</span>)، ولا يرى الحقول الأصلية التي اختفت!<br>
+        • <strong><span class="ltr-tok">$sort</span> بعد <span class="ltr-tok">$group</span>:</strong> يرتب المجموعات الناتجة بناءً على <span class="ltr-tok">_id</span> أو القيم المحسوبة.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-title">المثال الأول: فلترة الذكور (<span class="ltr-tok">$match</span>) ثم التجميع حسب القسم (<span class="ltr-tok">$group</span>) ثم الترتيب (<span class="ltr-tok">$sort</span>)</div>
+          <pre class="code-box">db.employee.aggregate([
+  { "$match": { "sex": "M" } },
+  { "$group": { "_id": "$dno", "avg_sal": { "$avg": "$salary" } } },
+  { "$sort": { "avg_sal": -1 } }
+]);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "_id": 5, "avg_sal": 4800 },
+  { "_id": 4, "avg_sal": 3900 }
+]</pre>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-title">المثال الثاني: التجميع أولاً ثم فلترة الأقسام التي يزيد متوسط راتبها عن 4000 (<span class="ltr-tok">HAVING</span>)</div>
+          <pre class="code-box">db.employee.aggregate([
+  { "$group": { "_id": "$dno", "avg_sal": { "$avg": "$salary" } } },
+  { "$match": { "avg_sal": { "$gt": 4000 } } },
+  { "$sort": { "_id": 1 } }
+]);</pre>
+          <div class="out-title">المخرج (Output):</div>
+          <pre class="out-box">[
+  { "_id": 5, "avg_sal": 4800 }
+]</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="expert-panel">
+      <div class="expert-head">💡 نصائح الخبير وتنبيهات الامتحان (أخطاء شائعة يجب تجنبها)</div>
+      <ul class="expert-items">
+        <li><strong>حساسية نوع البيانات وحالة الأحرف (<span class="ltr-tok">Type &amp; Case Sensitivity</span>):</strong> البحث في MongoDB صارم جداً: البحث عن <span class="ltr-tok">{ "dno": "5" }</span> كنص لن يُرجع المستندات المخزنة كرقم <span class="ltr-tok">{ "dno": 5 }</span> (سيُرجع مصفوفة فارغة <span class="ltr-tok">[]</span>). وكذلك القيم النصية حساسة لحالة الأحرف: <span class="ltr-tok">"M"</span> تختلف عن <span class="ltr-tok">"m"</span>.</li>
+        <li><strong>خطأ الخلط بين <span class="ltr-tok">1</span> و <span class="ltr-tok">0</span> في الـ <span class="ltr-tok">Projection</span>:</strong> كتابة <span class="ltr-tok">{ "fname": 1, "salary": 0 }</span> تُسبب خطأ (<span class="ltr-tok">Projection Error</span>) فوراً! يُسمح فقط بـ <span class="ltr-tok">0</span> مع <span class="ltr-tok">1</span> لحقل <span class="ltr-tok">"_id": 0</span>.</li>
+        <li><strong>نسيان علامة <span class="ltr-tok">$</span> قبل اسم الحقل داخل <span class="ltr-tok">$group</span>:</strong> عند الإشارة إلى قيمة حقل داخل <span class="ltr-tok">_id</span> أو <span class="ltr-tok">$avg</span> أو <span class="ltr-tok">$sum</span>، يجب وضع <span class="ltr-tok">$</span> قبل اسم الحقل: <span class="ltr-tok">"$salary"</span>. إذا كتبت <span class="ltr-tok">"salary"</span> بدون <span class="ltr-tok">$</span> سيعتبرها نصاً ثابتاً ويُرجع <span class="ltr-tok">null</span>!</li>
+        <li><strong>فخ ترتيب مراحل <span class="ltr-tok">$match</span> و <span class="ltr-tok">$group</span>:</strong> إذا وضعت <span class="ltr-tok">$group</span> أولاً، فإن المستندات الخارجة منه تحتوي فقط على <span class="ltr-tok">_id</span> والحقول المحسوبة. لذا لا يمكنك وضع <span class="ltr-tok">$match</span> بعده على حقل أصلي مثل <span class="ltr-tok">sex</span> لأنه لم يعد موجوداً في تلك المرحلة!</li>
+      </ul>
+    </div>
+
+    <h2 class="sec-heading">ثالثاً: بنك الأسئلة التدريبية بالإجابات النموذجية والمخرجات</h2>
+
+    <div class="qa-card">
+      <div class="q-head">س1: ما الفرق بين تنفيذ <span class="ltr-tok">db.employee.deleteMany({})</span> وتنفيذ <span class="ltr-tok">db.employee.drop()</span>؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> أمر <span class="ltr-tok">deleteMany({})</span> يقوم بحذف <strong>جميع المستندات</strong> الموجودة داخل المجموعة فقط، مع الإبقاء على هيكل المجموعة (<span class="ltr-tok">employee</span>) وجميع الفهارس (<span class="ltr-tok">Indexes</span>) المُنشأة عليها. أما <span class="ltr-tok">drop()</span> فيحذف المجموعة بالكامل من قاعدة البيانات مع كافة فهارسها.
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س2: ماذا سيحدث عند تنفيذ الاستعلام التالي؟ ولماذا؟
+        <pre class="code-box">db.employee.find({}, { "fname": 1, "lname": 1, "salary": 0 });</pre>
+      </div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> سيرفض النظام التنفيذ ويُخرج رسالة خطأ (<span class="ltr-tok">MongoServerError</span>) لأنه <strong>لا يجوز الخلط</strong> بين الإظهار (<span class="ltr-tok">1</span>) والإخفاء (<span class="ltr-tok">0</span>) في نفس كائن الـ <span class="ltr-tok">Projection</span> (باستثناء حقل <span class="ltr-tok">"_id": 0</span> فقط):
+        <pre class="err-box">MongoServerError: Cannot do exclusion on field salary in inclusion projection</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س3: اكتب استعلاماً يعرض الاسم الأول (<span class="ltr-tok">fname</span>) والراتب (<span class="ltr-tok">salary</span>) فقط (بدون <span class="ltr-tok">_id</span>) لأعلى 3 موظفين راتباً من الإناث (<span class="ltr-tok">sex: "F"</span>).</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <pre class="code-box">db.employee.find(
+  { "sex": "F" },
+  { "fname": 1, "salary": 1, "_id": 0 }
+).sort({ "salary": -1 }).limit(3);</pre>
+        <pre class="out-box">[
+  { "fname": "Sara", "salary": 6500 },
+  { "fname": "Mona", "salary": 5200 },
+  { "fname": "Nour", "salary": 4800 }
+]</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س4: حدد مكونات السطر التالي بالترتيب من اليسار إلى اليمين (<span class="ltr-tok">Database, Collection, Method, Filter, Projection, Sort</span>):
+        <pre class="code-box">db.products.find({ "price": { "$gt": 100 } }, { "title": 1, "_id": 0 }).sort({ "price": 1 });</pre>
+      </div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong><br>
+        <strong>1. Database:</strong> <span class="ltr-tok">db</span> (قاعدة البيانات النشطة)<br>
+        <strong>2. Collection:</strong> <span class="ltr-tok">products</span> (اسم المجموعة)<br>
+        <strong>3. Method:</strong> <span class="ltr-tok">find()</span> (دالة الاستعلام)<br>
+        <strong>4. Filter:</strong> <span class="ltr-tok">{ "price": { "$gt": 100 } }</span> (شرط السعر أكبر من 100)<br>
+        <strong>5. Projection:</strong> <span class="ltr-tok">{ "title": 1, "_id": 0 }</span> (إظهار العنوان وإخفاء المعرف)<br>
+        <strong>6. Sort:</strong> <span class="ltr-tok">.sort({ "price": 1 })</span> (ترتيب تصاعدي حسب السعر)
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س5: اكتب استعلام <span class="ltr-tok">aggregate</span> لحساب أقل راتب (<span class="ltr-tok">min_sal</span>) وعدد الموظفين (<span class="ltr-tok">count</span>) لكل قسم (<span class="ltr-tok">dno</span>)، مع عرض الأقسام التي يضم كل منها موظفَين أو أكثر (<span class="ltr-tok">count &gt;= 2</span>) مرتبة تصاعدياً حسب رقم القسم.</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong>
+        <pre class="code-box">db.employee.aggregate([
+  {
+    "$group": {
+      "_id": "$dno",
+      "min_sal": { "$min": "$salary" },
+      "count": { "$sum": 1 }
+    }
+  },
+  { "$match": { "count": { "$gte": 2 } } },
+  { "$sort": { "_id": 1 } }
+]);</pre>
+        <pre class="out-box">[
+  { "_id": 4, "min_sal": 3200, "count": 3 },
+  { "_id": 5, "min_sal": 4500, "count": 2 }
+]</pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-head">س6: لماذا يُفضل وضع مرحلة <span class="ltr-tok">$match</span> قبل مرحلة <span class="ltr-tok">$group</span> كلما أمكن ذلك في أنبوب التجميع (<span class="ltr-tok">Aggregation Pipeline</span>)؟</div>
+      <div class="a-panel">
+        <strong>الإجابة:</strong> لسببين رئيسيين: <strong>أولاً (الأداء):</strong> تقليل عدد المستندات الداخلة إلى مرحلة التجميع <span class="ltr-tok">$group</span> المكلفة حسابياً، كما يمكن لـ <span class="ltr-tok">$match</span> في بداية الأنبوب الاستفادة من الفهارس (<span class="ltr-tok">Indexes</span>). <strong>ثانياً (توفر الحقول):</strong> الحقول الأصلية للمستند تكون متاحة قبل <span class="ltr-tok">$group</span>، بينما تختفي بعده ولا يتبقى سوى حقل <span class="ltr-tok">_id</span> والحقول الإحصائية الجديدة.
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Academic Footer -->
+  <footer class="portal-footer">
+    <div>مقرر: <span class="ltr-tok">SE203</span> — ماجستير هندسة البرمجيات | أ.د. أشرف شاهين</div>
+    <div>Prepared by: <span class="ltr-tok">Scorpio 🦂</span></div>
+  </footer>
+
+</div>
+
+<script>
+  const lectureMeta = {
+    1: {
+      badge: "SE203 — Lecture 1",
+      title: "المحاضرة الأولى: مقدمة في قواعد البيانات غير العلائقية (NoSQL) وإعداد بيئة العمل السحابية والمحلية (MongoDB)",
+      lecNum: "المحاضرة الأولى (Lecture 1)",
+      topics: "NoSQL | Sharding | Replication | Atlas | Compass"
+    },
+    2: {
+      badge: "SE203 — Lecture 2",
+      title: "المحاضرة الثانية: بنية مستندات JSON وأنواع البيانات الستة وفلاتر الاستعلام في MongoDB",
+      lecNum: "المحاضرة الثانية (Lecture 2)",
+      topics: "JSON Syntax | Data Types | $eq/$gt/$lt | $and/$or/$not | $exists/$in/$all"
+    },
+    3: {
+      badge: "SE203 — Lecture 3",
+      title: "المحاضرة الثالثة: تصدير واستيراد البيانات، وبدء البرمجة العملية في VS Code Playgrounds (الإضافة والتعديل)",
+      lecNum: "المحاضرة الثالثة (Lecture 3)",
+      topics: "Export/Import | use | insertOne | createCollection | insertMany | updateMany"
+    },
+    4: {
+      badge: "SE203 — Lecture 4",
+      title: "المحاضرة الرابعة: أوامر قواعد بيانات MongoDB (إضافة، تعديل، وفهرسة البيانات)",
+      lecNum: "المحاضرة الرابعة (Lecture 4)",
+      topics: "insertOne | insertMany | updateMany ($set/$unset) | createIndex | dropIndex"
+    },
+    5: {
+      badge: "SE203 — Lecture 5",
+      title: "المحاضرة الخامسة: الاستعلام والتجميع في MongoDB (Deletion, Find, Projection & Aggregation)",
+      lecNum: "المحاضرة الخامسة (Lecture 5)",
+      topics: "deleteMany | find / findOne | Projection | .sort()/.limit() | aggregate ($match/$group)"
+    },
+    all: {
+      badge: "SE203 — Complete Course (Lectures 1 to 5)",
+      title: "الموسوعة الشاملة لمحاضرات قواعد بيانات MongoDB (المحاضرات 1 إلى 5 كاملة)",
+      lecNum: "جميع المحاضرات (Lectures 1 – 5)",
+      topics: "NoSQL | JSON | Filters | CRUD | Indexes | Aggregation Pipelines"
+    }
+  };
+
+  function selectLecture(lec) {
+    const root = document.getElementById('portalRoot');
+    const tabs = document.querySelectorAll('.nav-tab');
+    const sections = document.querySelectorAll('.lecture-section');
+
+    tabs.forEach(t => {
+      t.classList.toggle('active', t.getAttribute('data-lec') === String(lec));
+    });
+
+    if (lec === 'all') {
+      root.classList.add('show-all-mode');
+      sections.forEach(s => s.classList.add('active-lecture'));
+    } else {
+      root.classList.remove('show-all-mode');
+      sections.forEach(s => {
+        s.classList.toggle('active-lecture', s.id === 'lecture-' + lec);
+      });
+    }
+
+    const info = lectureMeta[lec];
+    document.getElementById('hdrBadge').textContent = info.badge;
+    document.getElementById('hdrTitle').textContent = info.title;
+    document.getElementById('hdrLecNum').textContent = info.lecNum;
+    document.getElementById('hdrTopics').textContent = info.topics;
+
+    // Reset search filter when switching lectures
+    document.getElementById('quickSearch').value = '';
+    filterContent();
+  }
+
+  let isDark = false;
+  function toggleTheme() {
+    isDark = !isDark;
+    document.body.classList.toggle('dark-mode', isDark);
+    document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    document.getElementById('themeLabel').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+  }
+
+  let hideAns = false;
+  function toggleAnswers() {
+    hideAns = !hideAns;
+    document.getElementById('portalRoot').classList.toggle('hide-answers', hideAns);
+    document.getElementById('ansLabel').textContent = hideAns ? 'إظهار الإجابات' : 'إخفاء الإجابات للمراجعة';
+  }
+
+  function filterContent() {
+    const query = document.getElementById('quickSearch').value.trim().toLowerCase();
+    const cards = document.querySelectorAll('.topic-card, .qa-card');
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = (!query || text.includes(query)) ? '' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
